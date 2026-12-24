@@ -25,14 +25,11 @@
   }
 
   &__inner-wrap {
-    @include container;
+    @include site-container;
     @include clearfix;
-    padding: 0.5em 1em;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
     font-family: $sans-serif-narrow;
-
-    @include breakpoint($x-large) {
-      max-width: $x-large;
-    }
 
     nav {
       z-index: 10;

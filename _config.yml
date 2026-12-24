@@ -13,7 +13,7 @@ title                    : "Lutong Hao 郝鹿彤"
 masthead_title           : "About"  # text shown in the top-left of the navigation bar
 title_separator          : "-"
 name                     : &name "Lutong Hao"
-description              : &description "First-year PhD @ Stanford MS&E."
+description              : &description "Second-year PhD @ Stanford MS&E."
 url                      : https://lutong-hao.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "hltlovespeach/lutonghao.github.io"
@@ -26,7 +26,7 @@ author:
   avatar           : "profile.JPG"
   name             : "Lutong Hao 郝鹿彤"
   pronouns         : # example: "she/her"  
-  bio              : "First-year PhD @ Stanford MS&E."
+  bio              : *description
   location         : "Stanford, CA"
   employer         : # "Red Brick University"
   uri              : # URL
@@ -142,7 +142,7 @@ facebook:
   app_id                 :
   publisher              :
 og_image                 :  # Social media default site image
-og_description           :  # Social media default site image description
+og_description           : *description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:

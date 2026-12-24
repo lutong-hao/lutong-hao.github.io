@@ -56,6 +56,11 @@
   color: var(--global-text-color);
 }
 
+.pub-oral {
+  color: rgb(160, 50, 120);
+  border-bottom-color: currentColor;
+}
+
 .pub-award {
   color: var(--global-text-color);
   font-weight: 600;

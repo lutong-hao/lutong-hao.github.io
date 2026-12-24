@@ -18,6 +18,22 @@
   @return ($target / $context) * 1em;
 }
 
+// Scale the original page gutters and the space outside the centered container.
+$side-margin-scale: 0.9;
+
+@mixin site-container($width: $large) {
+  $extra-width: percentage(1 - $side-margin-scale);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem * $side-margin-scale;
+  padding-right: 1rem * $side-margin-scale;
+  max-width: calc(#{$extra-width} + #{$width * $side-margin-scale});
+
+  @include breakpoint($x-large) {
+    max-width: calc(#{$extra-width} + #{$x-large * $side-margin-scale});
+  }
+}
+
 
 /*
    Bourbon clearfix

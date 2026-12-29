@@ -1,4 +1,5 @@
 ---
+layout: archive
 permalink: /
 title: "About Me"
 author_profile: true
@@ -15,4 +16,4 @@ I am interested in how tools from statistics and stochastic control can help und
 
 Please feel free to reach out if you would like to chat.
 
-*(website still under construction, more to come -- Sep 2026)*
+*(website still under construction, more to come -- Dec 2026)*

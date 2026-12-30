@@ -1,0 +1,34 @@
+{% assign total = 0 %}
+{% for color in include.colors %}{% assign total = total | plus: color.weight %}{% endfor %}
+<details class="travel-palette">
+  <summary aria-label="{% if include.settings or include.film %}Colours and camera settings for{% else %}Colours of{% endif %} {{ include.label | escape }}">
+    {% for color in include.colors %}
+      {% capture info %}{{ color.hex | upcase }} · {{ color.weight | times: 100.0 | divided_by: total | round: 1 }}%{% endcapture %}
+      <span style="--weight: {{ color.weight }}; --swatch: {{ color.hex }}" title="{{ info }}"></span>
+    {% endfor %}
+  </summary>
+  <div class="travel-palette__key">
+    {% for color in include.colors %}
+      <span style="--swatch: {{ color.hex }}">{{ color.hex | upcase }} <span class="travel-palette__share">{{ color.weight | times: 100.0 | divided_by: total | round: 1 }}%</span></span>
+    {% endfor %}
+  </div>
+  {% if include.settings or include.film %}
+    <dl class="travel-settings">
+      {% if include.settings.focal_length_35mm %}
+        <div><dt class="visually-hidden">Full-frame equivalent focal length</dt><dd>{{ include.settings.focal_length_35mm }} mm eq.</dd></div>
+      {% endif %}
+      {% if include.settings.aperture %}
+        <div><dt class="visually-hidden">Aperture</dt><dd>ƒ/{{ include.settings.aperture }}</dd></div>
+      {% endif %}
+      {% if include.settings.shutter %}
+        <div><dt class="visually-hidden">Shutter speed</dt><dd>{{ include.settings.shutter | escape }} s</dd></div>
+      {% endif %}
+      {% if include.settings.iso %}
+        <div><dt>ISO</dt> <dd>{{ include.settings.iso }}</dd></div>
+      {% endif %}
+      {% if include.film %}
+        <div class="travel-settings__film"><dt>Film simulation</dt> <dd>{{ include.film | escape }}</dd></div>
+      {% endif %}
+    </dl>
+  {% endif %}
+</details>

@@ -1,20 +1,21 @@
 ---
-# Copy to _travels/<slug>.md. The filename sets the URL /travels/<slug>/.
-# Fill in the trip details and set published to true when ready.
+# scripts/travel.py creates a file like this. See _docs/travels.md.
 published: false
-layout: single
-author_profile: true
+layout: travel
 title: "Trip title"
 date: 2026-01-01
-# Uncomment after adding your photo to images/travels/.
-# cover: /images/travels/your-photo.jpg
-# cover_alt: "Describe the photo"
+region: "Region, Country"
+# Use the owner's chosen cover ID from the import output, even for the first photo.
+cover: "02"
+# Optional fallback for missing film metadata and per-photo overrides.
+# film_simulation: "Classic Chrome"
+# film_simulations:
+#   "02": "Acros"
+captions:
+  "01": "Morning light"
+  "02": "At sunset"
+alt:
+  "01": "A boat crossing the lake in the morning mist"
 ---
 
-{% if page.cover %}
-![{{ page.cover_alt }}]({{ page.cover | relative_url }})
-{% endif %}
-
-Write your travel notes here.
-
-[← Back to Travels]({{ '/extra-curricular/' | relative_url }}#travels)
+Optional travel notes in Markdown.

@@ -1,0 +1,241 @@
+"""Import local photos into a static Jekyll travel album. See _docs/travels.md."""
+
+import argparse
+import colorsys
+import json
+import math
+import re
+import struct
+from datetime import date
+from io import BytesIO
+from pathlib import Path
+
+from PIL import Image, ImageCms, ImageOps
+from PIL.ExifTags import Base, IFD
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FORMATS = {".jpg", ".jpeg", ".png", ".webp"}
+
+# Fujifilm MakerNote values (https://exiftool.org/TagNames/FujiFilm.html).
+# Monochrome simulations are recorded under Saturation, even with FilmMode 0.
+FUJI_FILMS = {
+    0x000: "Provia", 0x120: "Astia", 0x200: "Velvia", 0x400: "Velvia",
+    0x500: "Pro Neg. Std", 0x501: "Pro Neg. Hi", 0x600: "Classic Chrome",
+    0x700: "Eterna", 0x800: "Classic Neg.", 0x900: "Eterna Bleach Bypass",
+    0xA00: "Nostalgic Neg.", 0xB00: "Reala Ace", 0xC00: "Forte Chrome",
+}
+FUJI_MONO = {
+    0x300: "Monochrome", 0x301: "Monochrome + R", 0x302: "Monochrome + Ye",
+    0x303: "Monochrome + G", 0x310: "Sepia", 0x500: "Acros",
+    0x501: "Acros + R", 0x502: "Acros + Ye", 0x503: "Acros + G",
+}
+
+
+def camera_settings(image):
+    """Keep only the public shooting parameters, before stripping EXIF."""
+    exif = image.getexif()
+    tags = exif.get_ifd(IFD.Exif)
+
+    def number(tag):
+        value = tags.get(tag, exif.get(tag))
+        if isinstance(value, tuple) and value:
+            value = value[0]
+        try:
+            value = float(value)
+        except (TypeError, ValueError, ZeroDivisionError, OverflowError):
+            return None
+        if math.isfinite(value) and value > 0:
+            return int(value) if value.is_integer() else value
+
+    settings = {}
+    # Prefer the camera's 35 mm equivalent. Only infer it for a known sensor.
+    equivalent = number(Base.FocalLengthIn35mmFilm)
+    if equivalent is None and exif.get(Base.Model) == "X-S20":
+        if focal_length := number(Base.FocalLength):
+            equivalent = focal_length * 1.5
+    if equivalent:
+        settings["focal_length_35mm"] = math.floor(equivalent + 0.5)
+    if aperture := number(Base.FNumber):
+        settings["aperture"] = aperture
+    if seconds := number(Base.ExposureTime):
+        # Preserve fractional seconds such as 0.6 s when no unit fraction fits.
+        reciprocal = 1 / seconds
+        if seconds < 1 and math.isclose(reciprocal, round(reciprocal), rel_tol=0.0001):
+            settings["shutter"] = f"1/{round(reciprocal)}"
+        else:
+            settings["shutter"] = f"{seconds:g}"
+    iso = number(Base.ISOSpeedRatings)
+    if iso in (None, 65535):
+        iso = number(Base.ISOSpeed)
+    if iso:
+        settings["iso"] = iso
+
+    note = tags.get(IFD.MakerNote)
+    if isinstance(note, bytes) and note.startswith(b"FUJIFILM"):
+        try:
+            maker = exif.get_ifd(IFD.MakerNote)
+            film = FUJI_MONO.get(maker.get(0x1003)) or FUJI_FILMS.get(maker.get(0x1401))
+            if film:
+                settings["film"] = film
+        except (ValueError, TypeError, struct.error):
+            # A truncated MakerNote should not discard valid exposure data.
+            pass
+    return settings
+
+
+def palette(image):
+    """Return representative colours, dark to light, and their relative areas."""
+    indexed = image.quantize(colors=5, kmeans=2)
+    rgb = indexed.getpalette()
+    colors = []
+    for count, index in sorted(indexed.getcolors(), reverse=True):
+        r, g, b = rgb[3 * index:3 * index + 3]
+        # Near-identical shades in flat areas are often just compression noise.
+        for color in colors:
+            if max(abs(color[0] - r), abs(color[1] - g), abs(color[2] - b)) <= 8:
+                color[3] += count
+                break
+        else:
+            colors.append([r, g, b, count])
+    colors.sort(key=lambda c: 0.21 * c[0] + 0.72 * c[1] + 0.07 * c[2])
+    return [{"hex": f"#{r:02x}{g:02x}{b:02x}", "weight": n} for r, g, b, n in colors]
+
+
+def paper_color(colors):
+    # Favour colours that are both prevalent and distinctive. Keep grey scenes neutral.
+    def tint(c):
+        rgb = [v / 255 for v in bytes.fromhex(c["hex"][1:])]
+        chroma = max(rgb) - min(rgb)
+        return chroma * c["weight"] ** 0.5, chroma, colorsys.rgb_to_hls(*rgb)[0]
+
+    _, chroma, hue = max(map(tint, colors))
+    paper = colorsys.hls_to_rgb(hue, 0.955, min(0.52, chroma * 1.7))
+    return "#" + bytes(round(v * 255) for v in paper).hex()
+
+
+def import_photo(source, target):
+    with Image.open(source) as original:
+        settings = camera_settings(original)
+        original.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
+        image = ImageOps.exif_transpose(original).convert("RGBA")
+        # Convert wide-gamut RGB photos to sRGB before dropping their metadata.
+        profile = original.info.get("icc_profile")
+        if profile and original.mode in ("RGB", "RGBA"):
+            image = ImageCms.profileToProfile(image, BytesIO(profile), ImageCms.createProfile("sRGB"))
+        output = Image.new("RGB", image.size, "white")
+        output.paste(image, mask=image.getchannel("A"))
+        replacing = target.exists()
+        output.save(target, quality=89)
+        if replacing:
+            # A smaller replacement may not need a thumbnail, so invalidate the
+            # old public copy even if album_data won't generate a new one.
+            (target.parent / "small" / target.name).unlink(missing_ok=True)
+        return settings
+
+
+def album_data(folder):
+    # Use the same number of samples per frame regardless of resolution or orientation.
+    files = sorted(folder.glob("*.webp"))
+    if not files:
+        raise ValueError(f"No photos found in {folder}")
+    mosaic = Image.new("RGB", (64, 64 * len(files)))
+    photos = []
+    for i, path in enumerate(files):
+        with Image.open(path) as image:
+            width, height = image.size
+            small = folder / "small" / path.name
+            if max(image.size) > 1200:
+                small.parent.mkdir(exist_ok=True)
+                if not small.exists() or small.stat().st_mtime_ns < path.stat().st_mtime_ns:
+                    image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+                    image.save(small, quality=84)
+                with Image.open(small) as thumb:
+                    small_width = thumb.width
+                    sample = thumb.convert("RGB").resize((64, 64))
+            else:
+                small_width = None
+                sample = image.convert("RGB").resize((64, 64))
+        mosaic.paste(sample, (0, i * 64))
+        photos.append({
+            "id": path.stem, "width": width, "height": height,
+            "small_width": small_width, "palette": palette(sample),
+        })
+    colors = palette(mosaic)
+    return {"paper": paper_color(colors), "palette": colors, "photos": photos}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("slug", help="URL name, e.g. lake-como")
+    parser.add_argument("sources", type=Path, nargs="*", help="Photo files or folders")
+    parser.add_argument("--title", help="Place name for a new album")
+    parser.add_argument("--date", type=date.fromisoformat, help="Trip date YYYY-MM-DD")
+    parser.add_argument("--replace", action="store_true", help="Replace same-named web copies")
+    args = parser.parse_intermixed_args()
+    slug = args.slug
+    if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", slug) or slug == "template":
+        parser.error("Use a slug like lake-como, starting with a letter. 'template' is reserved.")
+
+    page = ROOT / "_travels" / f"{slug}.md"
+    folder = ROOT / "images" / "travels" / slug
+    data = ROOT / "_data" / "travels" / f"{slug}.json"
+    if not page.exists() and not args.date:
+        parser.error("Set --date YYYY-MM-DD for a new trip.")
+
+    sources = {}
+    for source in args.sources:
+        paths = sorted(source.iterdir()) if source.is_dir() else [source]
+        for path in paths:
+            if path.name.startswith(".") or path.suffix.lower() not in FORMATS:
+                if path == source:
+                    parser.error(f"Unsupported file: {path}. Use JPEG, PNG or WebP.")
+                if not path.name.startswith("."):
+                    print(f"Skipping {path.name} (only JPEG, PNG and WebP are imported)")
+                continue
+            if not path.is_file():
+                parser.error(f"Photo not found: {path}")
+            key = re.sub(r"[^\w-]+", "-", path.stem.lower()).strip("-_")
+            if not key or key in sources:
+                parser.error(f"Missing or duplicate photo name: {path.name}. Rename it and retry.")
+            sources[key] = path
+    if args.sources and not sources:
+        parser.error("No JPEG, PNG or WebP photos found.")
+
+    try:
+        # Published WebPs contain no EXIF. Reuse the saved values for unchanged
+        # photos when adding files or recalculating the palette.
+        settings = {}
+        if data.exists():
+            previous = json.loads(data.read_text(encoding="utf-8"))
+            settings = {p["id"]: p.get("settings") for p in previous["photos"]}
+        for key, source in sources.items():
+            target = folder / f"{key}.webp"
+            if target.exists() and not args.replace:
+                print(f"Keeping {target.name} (use --replace to update it)")
+                continue
+            if source.resolve() == target.resolve():
+                parser.error("Use the original photo outside the output folder.")
+            folder.mkdir(parents=True, exist_ok=True)
+            settings[key] = import_photo(source, target)
+        album = album_data(folder)
+        for photo in album["photos"]:
+            if settings.get(photo["id"]):
+                photo["settings"] = settings[photo["id"]]
+    except (OSError, ValueError, ImageCms.PyCMSError) as error:
+        parser.error(str(error))
+    data.parent.mkdir(parents=True, exist_ok=True)
+    data.write_text(json.dumps(album, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if not page.exists():
+        title = args.title or slug.replace("-", " ").title()
+        page.write_text(
+            f"---\nlayout: travel\ntitle: {json.dumps(title, ensure_ascii=False)}\n"
+            f"date: {args.date}\n---\n", encoding="utf-8"
+        )
+    print(f"{len(album['photos'])} photos → /travels/{slug}/")
+    print("Photo IDs:", ", ".join(p["id"] for p in album["photos"]))
+    print(f"Edit title, date, captions and notes in {page.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

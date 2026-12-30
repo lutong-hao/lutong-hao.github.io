@@ -4,62 +4,283 @@
 
 .travel-grid {
   display: grid;
-  gap: 1.25rem;
+  margin-inline: 6%;
+  padding-block: .85rem;
+  gap: 2rem 6%;
 
   @include breakpoint($small) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.travel-grid .travel-card {
-  position: relative;
-  display: grid;
-  align-items: end;
-  aspect-ratio: 3 / 2;
-  min-height: min-content;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #39536b;
-  color: #fff;
-  text-decoration: none;
+.travel-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  .travel-grid & a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover img { box-shadow: none; }
+    &:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+  }
 
   img {
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
+    margin-bottom: .65rem;
   }
 
-  &:focus-visible {
-    outline: 3px solid var(--global-link-color);
-    outline-offset: 3px;
-  }
+  &__caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem .8rem;
+    justify-content: space-between;
+    align-items: baseline;
 
-  @media (prefers-reduced-motion: no-preference) {
-    img {
-      transition: transform 0.3s ease;
+    h3 { margin: 0; font-size: 1.1rem; }
+    time { font-size: .8rem; }
+  }
+}
+
+// The palette and the photograph are separate controls, including on touch screens.
+.travel-palette {
+  --strip-height: 8px;
+
+  summary {
+    display: flex;
+    gap: 2px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    span {
+      flex: var(--weight);
+      min-width: 2px;
+      padding: 9px 0;
+      background: var(--swatch) content-box;
+      height: var(--strip-height);
+      box-sizing: content-box;
     }
+  }
 
-    &:hover img,
-    &:focus-visible img {
-      transform: scale(1.04);
+  &__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem .75rem;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+
+    > span::before {
+      content: "";
+      display: inline-block;
+      width: .72em;
+      height: .72em;
+      margin-right: .4em;
+      background: var(--swatch);
+    }
+  }
+
+  &__share::before { content: "· "; }
+}
+
+// A single tint per place. Keep the site's theme and navigation outside the album.
+body.travel-page {
+  background-color: var(--travel-paper);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: travel-paper 1.1s ease-out;
+  }
+}
+
+@keyframes travel-paper {
+  from { background-color: white; }
+}
+
+#main.travel-album {
+  max-width: 1200px;
+  padding-inline: 4%;
+  box-sizing: content-box;
+  color: #2a3439;
+  overflow-wrap: anywhere;
+  a { color: #3c5c6d; }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+.travel-back, .travel-nav a {
+  font-size: .86rem;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+.travel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.75rem 0 2rem;
+  color: #566369;
+  font-size: .92rem;
+
+  h1 {
+    margin: 0 0 .25rem;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    color: #263036;
+  }
+
+  .travel-palette { width: 13rem; --strip-height: 15px; }
+}
+
+.travel-notes {
+  max-width: 65ch;
+  line-height: 1.7;
+  p:last-child { margin-bottom: 2rem; }
+}
+
+.travel-gallery {
+  --row-height: clamp(175px, 25vw, 310px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem 1.15rem;
+
+  // Give vertical photographs more space when the entire set is in portrait.
+  &--portraits {
+    --row-height: clamp(260px, 28vw, 360px);
+  }
+}
+
+.travel-frame {
+  display: block;
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+
+  &--portrait { width: 76%; }
+
+  @media (min-width: 641px) {
+    // Width = aspect ratio × height. Giving each frame the same ratio for
+    // basis and growth keeps the exposed edges aligned without cropping.
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+    max-width: calc(var(--ratio) * 560px);
+  }
+
+  > a { cursor: zoom-in; }
+  img {
+    display: block;
+    margin: 0;
+    border-radius: 0;
+    height: auto;
+    transition: none;
+  }
+  .travel-palette {
+    container-type: inline-size;
+    summary { gap: 0; }
+    summary span { flex: 1; }
+  }
+  // Line up the percentages and hex codes with the swatches when they fit.
+  @container (min-width: 260px) {
+    .travel-palette__key {
+      flex-wrap: nowrap;
+      gap: 0;
+      text-align: center;
+
+      > span {
+        flex: 1;
+        display: flex;
+        flex-direction: column-reverse;
+        color: #566369;
+        font-size: 11px;
+      }
+      > span::before, .travel-palette__share::before { content: none; }
+    }
+    .travel-palette__share { font-size: 13px; color: #2a3439; }
+  }
+  figcaption {
+    color: #566369;
+    font: .8rem/1.5 $global-font-family;
+    margin: 0;
+  }
+  details[open] + figcaption { margin-top: .6rem; }
+}
+
+.travel-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .55rem;
+  justify-content: space-evenly;
+  margin: .55rem 0 0;
+  padding-top: .45rem;
+  border-top: 1px solid rgba(42, 52, 57, .16);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+
+  dt, dd {
+    display: inline;
+    margin: 0;
+    font-weight: normal;
+  }
+
+  &__film {
+    flex-basis: 100%;
+    dt {
+      margin-right: .4em;
+      color: #566369;
     }
   }
 }
 
-.travel-card__caption {
-  position: relative;
-  padding: 3rem 1.25rem 1rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55) 3rem, rgba(0, 0, 0, 0.8));
-  overflow-wrap: anywhere;
+.travel-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  a[rel="next"] { margin-left: auto; }
+}
 
-  h3 {
-    margin: 0 0 0.15em;
-    font-size: 1.125rem;
+html:has(.travel-viewer[open]) { overflow: hidden; }
+
+.travel-viewer {
+  background: var(--travel-paper);
+  color: #2a3439;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: 3.25rem minmax(0, 1fr) 4rem;
+    grid-template-columns: 1fr 1fr 1fr;
+    place-items: center;
   }
 
-  time {
-    font-size: 0.875rem;
+  img {
+    grid-area: 2 / 1 / 3 / -1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-out;
   }
+  button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font: 1.8rem/1 $global-font-family;
+    width: 48px;
+    height: 48px;
+  }
+  .travel-close { grid-area: 1 / 3; justify-self: end; }
+  .travel-prev { grid-area: 3 / 1; justify-self: end; }
+  .travel-next { grid-area: 3 / 3; justify-self: start; }
+  div { grid-area: 3 / 2; font-size: .85rem; }
 }

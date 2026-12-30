@@ -1,0 +1,299 @@
+{
+  "paper": "#eef4f9",
+  "palette": [
+    {
+      "hex": "#373332",
+      "weight": 8500
+    },
+    {
+      "hex": "#827065",
+      "weight": 9958
+    },
+    {
+      "hex": "#79a0bb",
+      "weight": 5257
+    },
+    {
+      "hex": "#c8bcae",
+      "weight": 5700
+    },
+    {
+      "hex": "#dadfe5",
+      "weight": 3353
+    }
+  ],
+  "photos": [
+    {
+      "id": "dscf2987",
+      "width": 1600,
+      "height": 2400,
+      "small_width": 800,
+      "palette": [
+        {
+          "hex": "#3f2b17",
+          "weight": 591
+        },
+        {
+          "hex": "#756252",
+          "weight": 742
+        },
+        {
+          "hex": "#a9917b",
+          "weight": 706
+        },
+        {
+          "hex": "#d5bfa5",
+          "weight": 1257
+        },
+        {
+          "hex": "#e3d4c2",
+          "weight": 800
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 49,
+        "aperture": 5.6,
+        "shutter": "1/1250",
+        "iso": 1000
+      }
+    },
+    {
+      "id": "dscf2999",
+      "width": 1600,
+      "height": 2400,
+      "small_width": 800,
+      "palette": [
+        {
+          "hex": "#4a3726",
+          "weight": 675
+        },
+        {
+          "hex": "#9e7f58",
+          "weight": 883
+        },
+        {
+          "hex": "#6c9cba",
+          "weight": 877
+        },
+        {
+          "hex": "#82acc6",
+          "weight": 1147
+        },
+        {
+          "hex": "#d6c4ae",
+          "weight": 514
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 69,
+        "aperture": 8,
+        "shutter": "1/1900",
+        "iso": 1000
+      }
+    },
+    {
+      "id": "dscf3008",
+      "width": 1800,
+      "height": 2400,
+      "small_width": 900,
+      "palette": [
+        {
+          "hex": "#392f28",
+          "weight": 720
+        },
+        {
+          "hex": "#6e625b",
+          "weight": 914
+        },
+        {
+          "hex": "#ac8b6d",
+          "weight": 733
+        },
+        {
+          "hex": "#84a9c3",
+          "weight": 1241
+        },
+        {
+          "hex": "#ead7b0",
+          "weight": 488
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 59,
+        "aperture": 6.4,
+        "shutter": "1/1400",
+        "iso": 1000
+      }
+    },
+    {
+      "id": "dscf3023",
+      "width": 1600,
+      "height": 2400,
+      "small_width": 800,
+      "palette": [
+        {
+          "hex": "#252526",
+          "weight": 967
+        },
+        {
+          "hex": "#424246",
+          "weight": 1051
+        },
+        {
+          "hex": "#696767",
+          "weight": 559
+        },
+        {
+          "hex": "#9a938e",
+          "weight": 283
+        },
+        {
+          "hex": "#dde9f7",
+          "weight": 1236
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 73,
+        "aperture": 5.6,
+        "shutter": "1/1000",
+        "iso": 1000
+      }
+    },
+    {
+      "id": "dscf3095",
+      "width": 1600,
+      "height": 2400,
+      "small_width": 800,
+      "palette": [
+        {
+          "hex": "#303236",
+          "weight": 1028
+        },
+        {
+          "hex": "#666262",
+          "weight": 980
+        },
+        {
+          "hex": "#5d90b4",
+          "weight": 998
+        },
+        {
+          "hex": "#9e8f86",
+          "weight": 550
+        },
+        {
+          "hex": "#82a7c2",
+          "weight": 540
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 40,
+        "aperture": 5.6,
+        "shutter": "1/350",
+        "iso": 1000
+      }
+    },
+    {
+      "id": "dscf3096",
+      "width": 1800,
+      "height": 2400,
+      "small_width": 900,
+      "palette": [
+        {
+          "hex": "#1b1616",
+          "weight": 788
+        },
+        {
+          "hex": "#393637",
+          "weight": 973
+        },
+        {
+          "hex": "#56555c",
+          "weight": 523
+        },
+        {
+          "hex": "#7c808a",
+          "weight": 272
+        },
+        {
+          "hex": "#cfd6e0",
+          "weight": 1540
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 59,
+        "aperture": 5,
+        "shutter": "1/210",
+        "iso": 1000
+      }
+    },
+    {
+      "id": "dscf3153",
+      "width": 1600,
+      "height": 2400,
+      "small_width": 800,
+      "palette": [
+        {
+          "hex": "#21323b",
+          "weight": 462
+        },
+        {
+          "hex": "#5c5455",
+          "weight": 943
+        },
+        {
+          "hex": "#6c727c",
+          "weight": 714
+        },
+        {
+          "hex": "#a37a65",
+          "weight": 784
+        },
+        {
+          "hex": "#c0c4c6",
+          "weight": 1193
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 69,
+        "aperture": 8,
+        "shutter": "1/2500",
+        "iso": 1000
+      }
+    },
+    {
+      "id": "dscf3159",
+      "width": 1600,
+      "height": 2400,
+      "small_width": 800,
+      "palette": [
+        {
+          "hex": "#4a4945",
+          "weight": 506
+        },
+        {
+          "hex": "#717076",
+          "weight": 940
+        },
+        {
+          "hex": "#a06c53",
+          "weight": 830
+        },
+        {
+          "hex": "#9f9088",
+          "weight": 758
+        },
+        {
+          "hex": "#babcbd",
+          "weight": 1062
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 83,
+        "aperture": 8,
+        "shutter": "1/2400",
+        "iso": 1000
+      }
+    }
+  ]
+}

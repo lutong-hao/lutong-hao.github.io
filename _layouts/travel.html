@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% assign album = site.data.travels[page.slug] %}
+{% capture folder %}/images/travels/{{ page.slug }}/{% endcapture %}
+<main id="main" class="travel-album">
+  <a class="travel-back" href="{{ '/extra-curricular/' | relative_url }}#travels">← Travels</a>
+  <header class="travel-heading">
+    <div>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.region %}{{ page.region | escape }} · {% endif %}
+      <time datetime="{{ page.date | date: '%Y-%m' }}">{{ page.date | date: "%B %Y" }}</time>
+    </div>
+    {% if album %}
+      {% include travel-palette.html colors=album.palette label=page.title %}
+    {% endif %}
+  </header>
+  <div class="travel-notes">{{ content }}</div>
+  {% assign portraits = album.photos | where_exp: "photo", "photo.height > photo.width" %}
+  <div class="travel-gallery{% if portraits.size == album.photos.size %} travel-gallery--portraits{% endif %}">
+    {% for photo in album.photos %}
+      {% assign caption = page.captions[photo.id] %}
+      {% capture label %}{{ page.title }} · {{ forloop.index }}{% endcapture %}
+      {% assign alt = page.alt[photo.id] | default: caption | default: label %}
+      {% assign filename = photo.id | append: '.webp' %}
+      {% assign full = folder | append: filename | relative_url %}
+      <figure class="travel-frame{% if photo.height > photo.width %} travel-frame--portrait{% endif %}"
+              style="--ratio: {{ photo.width | times: 1.0 | divided_by: photo.height }}">
+        <a href="{{ full }}" aria-label="Enlarge {{ alt | escape }}">
+          <img src="{{ full }}" width="{{ photo.width }}" height="{{ photo.height }}"
+               {% if photo.small_width %}
+               srcset="{{ folder | append: 'small/' | append: filename | relative_url }} {{ photo.small_width }}w, {{ full }} {{ photo.width }}w"
+               sizes="auto, (max-width: 640px) 92vw, 50vw"
+               {% endif %}
+               alt="{{ alt | escape }}" loading="lazy" decoding="async">
+        </a>
+        {% assign film = page.film_simulations[photo.id] | default: photo.settings.film | default: page.film_simulation %}
+        {% include travel-palette.html colors=photo.palette label=alt settings=photo.settings film=film %}
+        {% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+  </div>
+  <nav class="travel-nav" aria-label="Other trips">
+    {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+  </nav>
+</main>
+<dialog class="travel-viewer" aria-label="{{ page.title | escape }} photos">
+  <button type="button" class="travel-close" aria-label="Close">×</button>
+  <button type="button" class="travel-prev" aria-label="Previous photo">‹</button>
+  <img alt="">
+  <button type="button" class="travel-next" aria-label="Next photo">›</button>
+  <div aria-live="polite"></div>
+</dialog>
+<script src="{{ '/assets/js/travel.js' | relative_url }}" defer></script>

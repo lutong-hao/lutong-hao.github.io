@@ -167,19 +167,26 @@ def album_data(folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("slug", help="URL name, e.g. lake-como")
+    parser.add_argument("slug", help="Trip or nested series, e.g. barcelona or barcelona/sagrada-familia")
     parser.add_argument("sources", type=Path, nargs="*", help="Photo files or folders")
     parser.add_argument("--title", help="Place name for a new album")
     parser.add_argument("--date", type=date.fromisoformat, help="Trip date YYYY-MM-DD")
     parser.add_argument("--replace", action="store_true", help="Replace same-named web copies")
     args = parser.parse_intermixed_args()
     slug = args.slug
-    if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", slug) or slug == "template":
-        parser.error("Use a slug like lake-como, starting with a letter. 'template' is reserved.")
+    parts = slug.split("/")
+    if len(parts) > 2 or any(not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", part)
+                             or part == "template" for part in parts):
+        parser.error("Use a slug like lake-como or barcelona/sagrada-familia. 'template' is reserved.")
+    parent = parts[0] if len(parts) == 2 else None
+    if parent and parts[1] == "small":
+        parser.error("'small' is reserved for the parent album's thumbnails.")
+    if parent and not (ROOT / "_travels" / f"{parent}.md").is_file():
+        parser.error(f"Import the parent trip '{parent}' first.")
 
     page = ROOT / "_travels" / f"{slug}.md"
     folder = ROOT / "images" / "travels" / slug
-    data = ROOT / "_data" / "travels" / f"{slug}.json"
+    data = ROOT / "_data" / ("travel_series" if parent else "travels") / f"{slug}.json"
     if not page.exists() and not args.date:
         parser.error("Set --date YYYY-MM-DD for a new trip.")
 
@@ -187,6 +194,8 @@ def main():
     for source in args.sources:
         paths = sorted(source.iterdir()) if source.is_dir() else [source]
         for path in paths:
+            if path.is_dir():
+                continue  # Each subfolder is imported separately as its own series.
             if path.name.startswith(".") or path.suffix.lower() not in FORMATS:
                 if path == source:
                     parser.error(f"Unsupported file: {path}. Use JPEG, PNG or WebP.")
@@ -227,10 +236,12 @@ def main():
     data.parent.mkdir(parents=True, exist_ok=True)
     data.write_text(json.dumps(album, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if not page.exists():
-        title = args.title or slug.replace("-", " ").title()
+        page.parent.mkdir(parents=True, exist_ok=True)
+        title = args.title or parts[-1].replace("-", " ").title()
+        relation = f"travel_parent: {parent}\n" if parent else ""
         page.write_text(
             f"---\nlayout: travel\ntitle: {json.dumps(title, ensure_ascii=False)}\n"
-            f"date: {args.date}\n---\n", encoding="utf-8"
+            f"date: {args.date}\n{relation}---\n", encoding="utf-8"
         )
     print(f"{len(album['photos'])} photos → /travels/{slug}/")
     print("Photo IDs:", ", ".join(p["id"] for p in album["photos"]))

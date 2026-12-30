@@ -34,6 +34,36 @@ python3 scripts/travel.py lake-como "$HOME/Pictures/Lake Como" --title "Lake Com
 
 如果换电脑后提示缺少 `PIL`，运行 `python3 -m pip install "Pillow>=10"`。导入后，Jekyll 构建和网页浏览都不需要 Python。
 
+### 在城市相册里加入专题
+
+同一次旅行里想单独展示的照片放进一个子文件夹。以 [Barcelona](../_travels/barcelona.md) 和 [Sagrada Família](../_travels/barcelona/sagrada-familia.md) 为例，城市照片直接放在第一层，圣家堂照片只放进子文件夹。
+
+```text
+barcelona/
+├── DSCF0517.jpeg
+├── DSCF0579.jpeg
+├── DSCF0767.jpeg
+├── DSCF1210.jpeg
+└── sagrada-familia/
+    ├── DSCF0877.jpeg
+    └── DSCF1085.jpeg
+```
+
+先导入城市，再用 `城市短名/专题短名` 导入专题。两组分别排序、选择封面、计算色条和背景，文件名可以重复。照片目录里的其他子文件夹不会自动导入。
+
+```sh
+photos="$HOME/Desktop/random/barcelona"
+python3 scripts/travel.py barcelona "$photos" --title "Barcelona" --date 2024-03-11
+python3 scripts/travel.py barcelona/sagrada-familia "$photos/sagrada-familia" --title "Sagrada Família" --date 2024-03-12
+```
+
+旅行目录只展示城市卡片。专题只在所属城市的相册内显示为横向入口，点击封面或 `View series` 进入，点击专题色条可展开颜色占比。子页的返回链接会定位到入口。按两组各自的照片编号请网站主人选封面，保留已经选定的照片 ID。
+
+- 在 `_travels/barcelona.md` 中设置城市卡片的 `cover`，本次选择 `"dscf1210"`。
+- 在 `_travels/barcelona/sagrada-familia.md` 中保留脚本写入的 `travel_parent: barcelona`，用 `cover: "dscf0877"` 选择专题封面。用 `after_photo: "dscf0767"` 把入口放在这张**城市照片**后。省略该项或移除这张照片时，入口会自动排到相册末尾。
+
+目前支持一层子相册，专题短名 `small` 留给缩略图目录。后续可只更新其中一组。发布时，专题的描述、数据和网页图片分别在 `_travels/barcelona/sagrada-familia.md`、`_data/travel_series/barcelona/sagrada-familia.json` 和 `images/travels/barcelona/sagrada-familia/`。
+
 ## 2. 追加或替换照片
 
 追加一张、多张或者重新导入整个文件夹都可以。
@@ -116,4 +146,4 @@ bundle exec jekyll serve
 python3 scripts/travel.py lake-como
 ```
 
-重新导入整个文件夹时，里面的照片会被重新加入。若要撤下整个地点，移除该地点对应的 Markdown、JSON 和网页图片文件夹。
+重新导入整个文件夹时，里面的照片会被重新加入。若要撤下整个地点，移除该地点对应的 Markdown、JSON 和网页图片文件夹。如果地点下还有专题，一并移除对应的 `_travels/城市短名/` 与 `_data/travel_series/城市短名/`。

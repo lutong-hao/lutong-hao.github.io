@@ -11,7 +11,11 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body{% if page.layout == 'travel' %} class="travel-page" style="--travel-paper: {{ site.data.travels[page.slug].paper | default: '#fff' }}"{% endif %}>
+  {% if page.layout == 'travel' %}
+    {% assign albums = site.data.travels %}
+    {% if page.travel_parent %}{% assign albums = site.data.travel_series[page.travel_parent] %}{% endif %}
+  {% endif %}
+  <body{% if page.layout == 'travel' %} class="travel-page" style="--travel-paper: {{ albums[page.slug].paper | default: '#fff' }}"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

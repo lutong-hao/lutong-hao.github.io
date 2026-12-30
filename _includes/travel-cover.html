@@ -1,0 +1,20 @@
+{% assign cover = include.album.photos.first %}
+{% if include.album and include.trip.cover %}
+  {% assign cover = include.album.photos | where: 'id', include.trip.cover | first | default: cover %}
+{% endif %}
+{% if cover %}
+  {% capture cover_folder %}/images/travels/{% if include.trip.travel_parent %}{{ include.trip.travel_parent }}/{% endif %}{{ include.trip.slug }}/{% endcapture %}
+  {% assign file = cover.id | append: '.webp' %}
+  {% assign full_cover = cover_folder | append: file | relative_url %}
+  {% assign cover_src = full_cover %}
+  {% if cover.small_width %}
+    {% assign cover_src = cover_folder | append: 'small/' | append: file | relative_url %}
+  {% endif %}
+  <img src="{{ cover_src }}" alt="" loading="lazy"
+       {% if cover.small_width %}
+       srcset="{{ cover_src }} {{ cover.small_width }}w, {{ full_cover }} {{ cover.width }}w"
+       sizes="auto, 55vw"
+       {% endif %}>
+{% elsif include.trip.cover %}
+  <img src="{{ include.trip.cover | relative_url | escape }}" alt="" loading="lazy">
+{% endif %}

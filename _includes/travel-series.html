@@ -1,0 +1,12 @@
+{% assign series = include.series %}
+{% assign series_album = site.data.travel_series[series.travel_parent][series.slug] %}
+{% if series_album.photos.size > 0 %}
+  <article class="travel-series" id="series-{{ series.slug }}">
+    {% include travel-cover.html trip=series album=series_album %}
+    <div>
+      <h2>{{ series.title | escape }}</h2>
+      {% include travel-palette.html colors=series_album.palette label=series.title %}
+      <a href="{{ series.url | relative_url }}" aria-label="View series: {{ series.title | escape }}">View series →</a>
+    </div>
+  </article>
+{% endif %}

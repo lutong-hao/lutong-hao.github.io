@@ -1,10 +1,23 @@
 ---
 layout: default
 ---
-{% assign album = site.data.travels[page.slug] %}
-{% capture folder %}/images/travels/{{ page.slug }}/{% endcapture %}
+{% assign trips = site.travels | where_exp: "trip", "trip.travel_parent == nil" | sort: "date" %}
+{% if page.travel_parent %}
+  {% assign parent_trip = trips | where: "slug", page.travel_parent | first %}
+  {% assign album = site.data.travel_series[page.travel_parent][page.slug] %}
+  {% capture back_url %}{{ parent_trip.url | relative_url }}#series-{{ page.slug }}{% endcapture %}
+{% else %}
+  {% assign album = site.data.travels[page.slug] %}
+  {% assign children = site.travels | where: "travel_parent", page.slug %}
+  {% assign photo_ids = album.photos | map: "id" %}
+{% endif %}
+{% capture folder %}/images/travels/{% if page.travel_parent %}{{ page.travel_parent }}/{% endif %}{{ page.slug }}/{% endcapture %}
 <main id="main" class="travel-album">
-  <a class="travel-back" href="{{ '/extra-curricular/' | relative_url }}#travels">← Travels</a>
+  {% if parent_trip %}
+    <a class="travel-back" href="{{ back_url }}">← {{ parent_trip.title | escape }}</a>
+  {% else %}
+    <a class="travel-back" href="{{ '/extra-curricular/' | relative_url }}#travels">← Travels</a>
+  {% endif %}
   <header class="travel-heading">
     <div>
       <h1>{{ page.title | escape }}</h1>
@@ -38,11 +51,32 @@ layout: default
         {% include travel-palette.html colors=photo.palette label=alt settings=photo.settings film=film %}
         {% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
       </figure>
+      {% for child in children %}
+        {% if child.after_photo == photo.id %}
+          {% include travel-series.html series=child %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% for child in children %}
+      {% unless photo_ids contains child.after_photo %}
+        {% include travel-series.html series=child %}
+      {% endunless %}
     {% endfor %}
   </div>
-  <nav class="travel-nav" aria-label="Other trips">
-    {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
-    {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+  <nav class="travel-nav" aria-label="Travel albums">
+    {% if parent_trip %}
+      <a href="{{ back_url }}">← {{ parent_trip.title | escape }}</a>
+    {% else %}
+      {% for trip in trips %}
+        {% if trip.url == page.url %}
+          {% assign next_trip = trips[forloop.index] %}
+          {% break %}
+        {% endif %}
+        {% assign previous_trip = trip %}
+      {% endfor %}
+      {% if previous_trip %}<a rel="prev" href="{{ previous_trip.url | relative_url }}">← {{ previous_trip.title | escape }}</a>{% endif %}
+      {% if next_trip %}<a rel="next" href="{{ next_trip.url | relative_url }}">{{ next_trip.title | escape }} →</a>{% endif %}
+    {% endif %}
   </nav>
 </main>
 <dialog class="travel-viewer" aria-label="{{ page.title | escape }} photos">

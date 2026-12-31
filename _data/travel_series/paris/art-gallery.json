@@ -581,29 +581,33 @@
       }
     }
   ],
-  "surprise_palettes": {
-    "orsay": [
-      {
-        "hex": "#382d25",
-        "weight": 774
-      },
-      {
-        "hex": "#a33a35",
-        "weight": 76,
-        "accent": true
-      },
-      {
-        "hex": "#735f4b",
-        "weight": 1425
-      },
-      {
-        "hex": "#a58f7f",
-        "weight": 1154
-      },
-      {
-        "hex": "#d6cfc4",
-        "weight": 667
-      }
-    ]
+  "surprises": {
+    "orsay": {
+      "width": 1440,
+      "height": 1080,
+      "palette": [
+        {
+          "hex": "#382d25",
+          "weight": 774
+        },
+        {
+          "hex": "#a33a35",
+          "weight": 76,
+          "accent": true
+        },
+        {
+          "hex": "#735f4b",
+          "weight": 1425
+        },
+        {
+          "hex": "#a58f7f",
+          "weight": 1154
+        },
+        {
+          "hex": "#d6cfc4",
+          "weight": 667
+        }
+      ]
+    }
   }
 }

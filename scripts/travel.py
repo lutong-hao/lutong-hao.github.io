@@ -256,6 +256,15 @@ def album_data(folder, works=None):
     return {"paper": paper_color(colors), "palette": colors, "photos": photos}
 
 
+def surprise_data(path):
+    """Sample a keepsake separately from the gallery, its cover and its paper."""
+    with Image.open(path) as image:
+        return {
+            "width": image.width, "height": image.height,
+            "palette": palette(color_sample(image), with_accent=True),
+        }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slug", help="Trip or nested series, e.g. barcelona or barcelona/sagrada-familia")
@@ -303,6 +312,17 @@ def main():
         parser.error("No JPEG, PNG or WebP photos found.")
 
     try:
+        # Keep the same photo out of the main sequence on every folder import.
+        surprise_file = ROOT / "_data" / "travel_surprises.json"
+        extra = None
+        if not parent and surprise_file.is_file():
+            surprise = json.loads(surprise_file.read_text(encoding="utf-8")).get(slug)
+            if surprise:
+                extra = folder / surprise["image"]
+                if extra.parent != folder / "extra" or extra.suffix != ".webp":
+                    parser.error("Use extra/<photo-id>.webp for a city surprise.")
+                if (folder / extra.name).exists():
+                    parser.error(f"{extra.name} is already in the main gallery. Move it to extra/ first.")
         # Published WebPs contain no EXIF. Reuse the saved values for unchanged
         # photos when adding files or recalculating the palette.
         settings = {}
@@ -310,13 +330,13 @@ def main():
             previous = json.loads(data.read_text(encoding="utf-8"))
             settings = {p["id"]: p.get("settings") for p in previous["photos"]}
         for key, source in sources.items():
-            target = folder / f"{key}.webp"
+            target = extra if extra and key == extra.stem else folder / f"{key}.webp"
             if target.exists() and not args.replace:
                 print(f"Keeping {target.name} (use --replace to update it)")
                 continue
             if source.resolve() == target.resolve():
                 parser.error("Use the original photo outside the output folder.")
-            folder.mkdir(parents=True, exist_ok=True)
+            target.parent.mkdir(parents=True, exist_ok=True)
             settings[key] = import_photo(source, target)
         catalogue = ROOT / "_data" / "travel_art" / f"{slug}.json"
         works = None
@@ -324,12 +344,13 @@ def main():
             museums = json.loads(catalogue.read_text(encoding="utf-8"))
             works = {work["id"]: work for museum in museums for work in museum["works"]}
         album = album_data(folder, works)
+        if extra:
+            album["surprises"] = {slug: surprise_data(extra)}
         if works is not None:
             for museum in museums:
                 if museum.get("surprise"):
-                    with Image.open(folder / museum["surprise"]["image"]) as photo:
-                        colors = palette(color_sample(photo), with_accent=True)
-                    album.setdefault("surprise_palettes", {})[museum["id"]] = colors
+                    path = folder / museum["surprise"]["image"]
+                    album.setdefault("surprises", {})[museum["id"]] = surprise_data(path)
         for photo in album["photos"]:
             if settings.get(photo["id"]):
                 photo["settings"] = settings[photo["id"]]

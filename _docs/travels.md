@@ -81,6 +81,16 @@ python3 scripts/travel.py paris/art-gallery "$photos/art gallery" --title "Art G
 - `brightness` 调整作品在列表和大图里的亮度，默认为 1。例如 `1.18` 表示提亮 18%。修改 `brightness`、`sample` 或添加清单条目后，运行 `python3 scripts/travel.py paris/art-gallery` 同步色条。作品专题使用白底，展开色条时隐藏拍摄参数。
 - 奥赛小钟对应博物馆条目中的 `surprise`，合照放在 `images/travels/paris/art-gallery/extra/` 下，单独显示，不计入作品顺序。重算专题时会自动提取合照的色条。发布后，彩蛋照片也可以通过图片链接直接访问。
 
+### 给城市加一个彩蛋
+
+彩蛋原图可以和城市照片放在同一文件夹里。导入前在[城市彩蛋清单](../_data/travel_surprises.json)中按城市短名登记。`image` 填 `extra/照片ID.webp`，例如 Granada 的 `IMG_0887.jpeg` 对应 `extra/img_0887.webp`。`icon` 用 `newspaper` 显示小报纸，省略时显示小钟。`caption` 和 `alt` 分别是弹窗图注和照片描述。
+
+```sh
+python3 scripts/travel.py granada "$HOME/Desktop/random/Granada" --title "Granada" --date 2024-03-14
+```
+
+脚本会将登记的图片单独导入 `extra/`，只生成它自己的色条。再次导入整组照片时，彩蛋仍然不参与封面、城市取色、照片编号或大图切换。若它之前已作为普通照片导入，先把网页副本移入 `extra/`，并移除同名的 `small/` 缩略图。发布后，彩蛋图片也能通过直接链接访问。
+
 ## 2. 追加或替换照片
 
 追加一张、多张或者重新导入整个文件夹都可以。

@@ -1,25 +1,33 @@
-{% assign surprise = include.museum.surprise %}
-{% assign surprise_id = include.museum.id | append: '-surprise' %}
-<button type="button" class="travel-clock" hidden aria-haspopup="dialog"
-        aria-controls="{{ surprise_id }}" aria-label="A little surprise at {{ include.museum.name | escape }}"
+{% assign surprise = include.item %}
+{% assign surprise_photo = album.surprises[include.key] %}
+{% assign surprise_id = include.key | append: '-surprise' %}
+<button type="button" class="travel-surprise-trigger" hidden aria-haspopup="dialog"
+        aria-controls="{{ surprise_id }}" aria-label="A little surprise {% if include.key == page.slug %}in{% else %}at{% endif %} {{ include.place | escape }}"
         title="A little surprise">
   <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" aria-hidden="true">
+    {% if surprise.icon == "newspaper" %}
+    <g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 7H3v21a3 3 0 0 0 3 3h23a3 3 0 0 0 3-3V14h-6"/>
+      <path d="M26 13v15a3 3 0 0 0 3 3M7 12h14"/>
+      <path d="M7 16h6v6H7zM17 16h5m-5 3h5m-5 3h5M7 26h15"/>
+    </g>
+    {% else %}
     <circle cx="16" cy="20" r="13.5" stroke-width="1.5"/>
     <circle cx="16" cy="20" r="11" stroke-width="2.5" stroke-dasharray="1 4.76" transform="rotate(-2.5 16 20)"/>
     <path d="M11 16.5 16 20 22 14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="16" cy="20" r="1.5" fill="currentColor" stroke="none"/>
+    {% endif %}
     <path d="M29 1 Q29.5 6 34.5 6.5 Q29.5 7 29 12 Q28.5 7 23.5 6.5 Q28.5 6 29 1Z" fill="currentColor" stroke="none"/>
   </svg>
 </button>
 <dialog class="travel-surprise" id="{{ surprise_id }}" aria-labelledby="{{ surprise_id }}-caption">
   <form method="dialog">
     <img src="{{ folder | append: surprise.image | relative_url }}" alt="{{ surprise.alt | escape }}"
-         width="1440" height="1080" loading="lazy">
-    {% assign surprise_colors = album.surprise_palettes[include.museum.id] %}
-    {% include travel-palette.html colors=surprise_colors label=surprise.alt %}
+         width="{{ surprise_photo.width }}" height="{{ surprise_photo.height }}" loading="lazy">
+    {% include travel-palette.html colors=surprise_photo.palette label=surprise.alt %}
     <div class="travel-surprise__caption">
       <span id="{{ surprise_id }}-caption" lang="zh-Hans">{{ surprise.caption | escape }}</span>
-      <small>{{ include.museum.name | escape }} · {{ page.date | date: "%B %Y" }}</small>
+      <small>{{ include.place | escape }} · {{ page.date | date: "%B %Y" }}</small>
       <button aria-label="Close" autofocus>×</button>
     </div>
   </form>

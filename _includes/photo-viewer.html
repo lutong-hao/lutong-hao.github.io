@@ -1,0 +1,11 @@
+<dialog class="travel-viewer" aria-label="{{ include.title | escape }} photos">
+  <button type="button" class="travel-close" aria-label="Close">×</button>
+  <button type="button" class="travel-prev" aria-label="Previous photo">‹</button>
+  <span class="travel-viewer__stage">
+    <span class="travel-viewer__photo"><img alt=""></span>
+  </span>
+  {% if include.captions %}<p class="travel-viewer__caption" aria-live="polite"></p>{% endif %}
+  <button type="button" class="travel-next" aria-label="Next photo">›</button>
+  <div aria-live="polite"></div>
+</dialog>
+<script src="{{ '/assets/js/travel.js' | relative_url }}?v=8" defer></script>

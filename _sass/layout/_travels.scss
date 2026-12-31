@@ -2,6 +2,35 @@
   scroll-margin-top: $masthead-height;
 }
 
+.fencing-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+  padding-block: .85rem;
+
+  @include breakpoint($small) {
+    margin-inline: 6%;
+    grid-template-columns: 1fr 1fr 1.1fr;
+  }
+
+  a { display: block; min-width: 0; cursor: zoom-in; }
+  img { display: block; width: 100%; }
+
+  // The shield spans the two rows alongside the landscape photographs.
+  &__portrait {
+    grid-column: -2;
+    grid-row: 1 / span 2;
+    position: relative;
+
+    img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
 .travel-grid {
   display: grid;
   margin-inline: 6%;
@@ -125,15 +154,22 @@ body.travel-page {
   color: #566369;
   font-size: .92rem;
 
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: .25rem;
+  }
+
   h1 {
-    margin: 0 0 .25rem;
+    margin: 0;
     font-size: clamp(2rem, 4vw, 2.7rem);
     font-weight: 600;
     letter-spacing: -.035em;
     color: #263036;
   }
 
-  .travel-palette { width: 13rem; --strip-height: 15px; }
+  > .travel-palette { width: 13rem; --strip-height: 15px; }
 }
 
 .travel-notes {
@@ -153,6 +189,12 @@ body.travel-page {
   // Give vertical photographs more space when the entire set is in portrait.
   &--portraits {
     --row-height: clamp(260px, 28vw, 360px);
+
+    // With five portraits, wrap after the first pair to avoid an oversized last photo.
+    &:has(> .travel-frame:nth-child(5):last-child) {
+      --row-height: 40%;
+      > .travel-frame:nth-child(-n+2) { --row-height: 60%; }
+    }
   }
 }
 
@@ -329,7 +371,7 @@ body.travel-page {
   }
 }
 
-.travel-clock, .travel-surprise button {
+.travel-surprise-trigger, .travel-surprise button {
   background: transparent;
   border: 0;
   padding: 0;
@@ -339,7 +381,7 @@ body.travel-page {
   &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
 
-.travel-clock {
+.travel-surprise-trigger {
   margin: -10px 0;
   color: #92703b;
   svg { display: block; margin: auto; }
@@ -426,7 +468,7 @@ body.travel-page {
 html:has(.travel-viewer[open], .travel-surprise[open]) { overflow: hidden; }
 
 .travel-viewer {
-  background: var(--travel-paper);
+  background: var(--travel-paper, var(--global-bg-color));
   color: #2a3439;
   border: 0;
   padding: 0;
@@ -435,6 +477,8 @@ html:has(.travel-viewer[open], .travel-surprise[open]) { overflow: hidden; }
   height: 100%;
   max-width: none;
   max-height: none;
+
+  .archive & { color: var(--global-text-color); }
 
   &[open] {
     display: grid;

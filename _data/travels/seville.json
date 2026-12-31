@@ -1,0 +1,129 @@
+{
+  "paper": "#f9f7ee",
+  "palette": [
+    {
+      "hex": "#3c250f",
+      "weight": 2129
+    },
+    {
+      "hex": "#907420",
+      "weight": 4902
+    },
+    {
+      "hex": "#a79876",
+      "weight": 2011
+    },
+    {
+      "hex": "#71a5df",
+      "weight": 1297
+    },
+    {
+      "hex": "#d4e8ec",
+      "weight": 1949
+    }
+  ],
+  "photos": [
+    {
+      "id": "dscf1752",
+      "width": 2080,
+      "height": 1387,
+      "small_width": 1200,
+      "palette": [
+        {
+          "hex": "#556210",
+          "weight": 688
+        },
+        {
+          "hex": "#868c13",
+          "weight": 1191
+        },
+        {
+          "hex": "#8f9d75",
+          "weight": 433
+        },
+        {
+          "hex": "#71a5e0",
+          "weight": 1275
+        },
+        {
+          "hex": "#bdb81a",
+          "weight": 509
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 47,
+        "aperture": 4,
+        "shutter": "1/640",
+        "iso": 320
+      }
+    },
+    {
+      "id": "dscf1784",
+      "width": 1599,
+      "height": 2400,
+      "small_width": 799,
+      "palette": [
+        {
+          "hex": "#220805",
+          "weight": 667
+        },
+        {
+          "hex": "#704c3a",
+          "weight": 435
+        },
+        {
+          "hex": "#9f8879",
+          "weight": 797
+        },
+        {
+          "hex": "#d7bfab",
+          "weight": 579
+        },
+        {
+          "hex": "#d1eef6",
+          "weight": 1618
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 42,
+        "aperture": 5.6,
+        "shutter": "1/480",
+        "iso": 320
+      }
+    },
+    {
+      "id": "img_1496",
+      "width": 1800,
+      "height": 2400,
+      "small_width": 900,
+      "palette": [
+        {
+          "hex": "#422613",
+          "weight": 902
+        },
+        {
+          "hex": "#905513",
+          "weight": 1316
+        },
+        {
+          "hex": "#7f6746",
+          "weight": 711
+        },
+        {
+          "hex": "#b67731",
+          "weight": 882
+        },
+        {
+          "hex": "#aea07f",
+          "weight": 285
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 78,
+        "aperture": 2.2,
+        "shutter": "1/50",
+        "iso": 160
+      }
+    }
+  ]
+}

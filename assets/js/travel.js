@@ -3,11 +3,11 @@
   const viewer = document.querySelector(".travel-viewer");
   if (!viewer || !viewer.showModal) return;
 
-  // The clock opens a separate keepsake outside the artwork sequence.
-  document.querySelectorAll(".travel-clock").forEach(clock => {
-    const surprise = document.getElementById(clock.getAttribute("aria-controls"));
-    clock.hidden = false;
-    clock.addEventListener("click", () => surprise.showModal());
+  // Keepsakes open independently of the city or museum photo sequence.
+  document.querySelectorAll(".travel-surprise-trigger").forEach(trigger => {
+    const surprise = document.getElementById(trigger.getAttribute("aria-controls"));
+    trigger.hidden = false;
+    trigger.addEventListener("click", () => surprise.showModal());
     surprise.addEventListener("click", event => {
       if (event.target === surprise) surprise.close();
     });
@@ -17,7 +17,7 @@
     });
   });
 
-  const links = [...document.querySelectorAll(".travel-frame > a")];
+  const links = [...document.querySelectorAll(".travel-frame > a, .fencing-wall > a")];
   const image = viewer.querySelector("img");
   const prev = viewer.querySelector(".travel-prev");
   const next = viewer.querySelector(".travel-next");

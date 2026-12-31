@@ -9,6 +9,7 @@ layout: default
   {% capture back_url %}{{ parent_trip.url | relative_url }}#series-{{ page.slug }}{% endcapture %}
 {% else %}
   {% assign album = site.data.travels[page.slug] %}
+  {% assign city_surprise = site.data.travel_surprises[page.slug] %}
   {% assign children = site.travels | where: "travel_parent", page.slug %}
   {% assign photo_ids = album.photos | map: "id" %}
 {% endif %}
@@ -21,7 +22,12 @@ layout: default
   {% endif %}
   <header class="travel-heading">
     <div>
-      <h1>{{ page.title | escape }}</h1>
+      <div class="travel-heading__title">
+        <h1>{{ page.title | escape }}</h1>
+        {% if city_surprise %}
+          {% include travel-surprise.html item=city_surprise place=page.title key=page.slug %}
+        {% endif %}
+      </div>
       {% if page.region %}{{ page.region | escape }} · {% endif %}
       <time datetime="{{ page.date | date: '%Y-%m' }}">{{ page.date | date: "%B %Y" }}</time>
     </div>
@@ -42,7 +48,7 @@ layout: default
         <div class="travel-museum__heading">
           <h2 id="{{ museum.id }}-title">{{ museum.name | escape }}</h2>
           {% if museum.surprise %}
-            {% include travel-surprise.html museum=museum %}
+            {% include travel-surprise.html item=museum.surprise place=museum.name key=museum.id %}
           {% endif %}
         </div>
         <div class="travel-gallery">
@@ -89,14 +95,4 @@ layout: default
     {% endif %}
   </nav>
 </main>
-<dialog class="travel-viewer" aria-label="{{ page.title | escape }} photos">
-  <button type="button" class="travel-close" aria-label="Close">×</button>
-  <button type="button" class="travel-prev" aria-label="Previous photo">‹</button>
-  <span class="travel-viewer__stage">
-    <span class="travel-viewer__photo"><img alt=""></span>
-  </span>
-  {% if museums %}<p class="travel-viewer__caption" aria-live="polite"></p>{% endif %}
-  <button type="button" class="travel-next" aria-label="Next photo">›</button>
-  <div aria-live="polite"></div>
-</dialog>
-<script src="{{ '/assets/js/travel.js' | relative_url }}?v=6" defer></script>
+{% include photo-viewer.html title=page.title captions=museums %}

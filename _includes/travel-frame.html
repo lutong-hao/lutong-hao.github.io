@@ -1,20 +1,21 @@
 {% assign photo = include.photo %}
 {% assign work = include.work %}
+{% assign framing = work | default: page.framing[photo.id] %}
 {% assign caption = page.captions[photo.id] %}
 {% capture label %}{{ page.title }} · {{ include.index }}{% endcapture %}
 {% assign alt = work.alt | default: page.alt[photo.id] | default: caption | default: label %}
 {% assign filename = photo.id | append: '.webp' %}
 {% assign full = folder | append: filename | relative_url %}
 {% assign ratio = photo.width | times: 1.0 | divided_by: photo.height %}
-{% if work.view %}
-  {% assign ratio = ratio | times: work.view[2] | divided_by: work.view[3] %}
+{% if framing.view %}
+  {% assign ratio = ratio | times: framing.view[2] | divided_by: framing.view[3] %}
 {% endif %}
 <figure class="travel-frame" style="--ratio: {{ ratio }}">
   <a href="{{ full }}" aria-label="Enlarge {{ work.title | default: alt | escape }}"
-     {% if work.view %}class="travel-crop" style="--x: -{{ work.view[0] }}%; --y: -{{ work.view[1] }}%; --w: {{ work.view[2] }}"{% endif %}>
+     {% if framing.view %}class="travel-crop" style="--x: -{{ framing.view[0] }}%; --y: -{{ framing.view[1] }}%; --w: {{ framing.view[2] }}"{% endif %}>
     <img src="{{ full }}" width="{{ photo.width }}" height="{{ photo.height }}"
-         {% if work.rotation or work.brightness %}
-         style="{% if work.rotation %}--rotation: {{ work.rotation }}deg;{% endif %}{% if work.brightness %}filter: brightness({{ work.brightness }});{% endif %}"
+         {% if framing.rotation or work.brightness %}
+         style="{% if framing.rotation %}--rotation: {{ framing.rotation }}deg;{% endif %}{% if work.brightness %}filter: brightness({{ work.brightness }});{% endif %}"
          {% endif %}
          {% if photo.small_width %}
          srcset="{{ folder | append: 'small/' | append: filename | relative_url }} {{ photo.small_width }}w, {{ full }} {{ photo.width }}w"

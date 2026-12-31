@@ -84,9 +84,8 @@ def camera_settings(image):
     return settings
 
 
-def palette(image):
-    """Return representative colours, dark to light, and their relative areas."""
-    indexed = image.quantize(colors=5, kmeans=2)
+def dominant_colors(image, limit):
+    indexed = image.quantize(colors=limit, kmeans=2)
     rgb = indexed.getpalette()
     colors = []
     for count, index in sorted(indexed.getcolors(), reverse=True):
@@ -98,8 +97,80 @@ def palette(image):
                 break
         else:
             colors.append([r, g, b, count])
+    return colors
+
+
+def similar_hue(candidate, dominant):
+    # Hue is unreliable in greys and in faint tints of a vivid colour.
+    if max(dominant) - min(dominant) < max(32, (max(candidate) - min(candidate)) / 3):
+        return False
+    hue = colorsys.rgb_to_hsv(*candidate)[0]
+    other = colorsys.rgb_to_hsv(*dominant)[0]
+    return abs(math.remainder(hue - other, 1)) < 20 / 360
+
+
+def accent_groups(image):
+    """Find a small, vivid hue group distinct from the rest of a photo."""
+    # Pillow renamed getdata in 12.1. Keep imports working with Pillow 10.
+    if hasattr(image, "get_flattened_data"):
+        pixels = image.get_flattened_data()
+    else:
+        pixels = list(image.getdata())
+    chromas = sorted(max(p) - min(p) for p in pixels)
+    # Adapt to colourful scenes without letting a few extreme pixels set the bar.
+    minimum = max(56, chromas[int(0.99 * len(pixels))] * 2 / 3)
+    bins = [[] for _ in range(36)]
+    for rgb in pixels:
+        hue, saturation, value = colorsys.rgb_to_hsv(*rgb)
+        if value >= 90 and saturation >= 0.35 and max(rgb) - min(rgb) >= minimum:
+            bins[round(hue * len(bins)) % len(bins)].append(rgb)
+
+    best, best_score = None, 0
+    for i, peak in enumerate(bins):
+        # Include neighbouring 10° bins, wrapping reds across 0°.
+        left, right = bins[i - 1], bins[(i + 1) % len(bins)]
+        if len(peak) <= len(left) or len(peak) < len(right):
+            continue
+        group = left + peak + right
+        share = len(group) / len(pixels)
+        if not 0.0075 <= share <= 0.15:
+            continue
+        rgb = tuple(round(sum(channel) / len(group)) for channel in zip(*group))
+        # Reserve these pixels first, so the five weights count each sample once.
+        selected = set(group)
+        rest = Image.new("RGB", (len(pixels) - len(group), 1))
+        rest.putdata([p for p in pixels if p not in selected])
+        main = dominant_colors(rest, 4)
+        if len(main) != 4:
+            continue
+        distance = min(math.dist(rgb, c[:3]) for c in main)
+        if distance < 48 or any(similar_hue(rgb, c[:3]) for c in main):
+            continue
+        # Reward support up to 3% so a larger patch cannot win on area alone.
+        score = distance * (max(rgb) - min(rgb)) * min(share / 0.03, 1)
+        if score > best_score:
+            best, best_score = (main, [*rgb, len(group)]), score
+    return best
+
+
+def palette(image, brightness=1.0, *, with_accent=False):
+    """Return representative colours, dark to light, and their relative areas."""
+    groups = accent_groups(image) if with_accent else None
+    if groups:
+        colors, accent = groups
+        colors.append(accent)
+    else:
+        colors, accent = dominant_colors(image, 5), None
     colors.sort(key=lambda c: 0.21 * c[0] + 0.72 * c[1] + 0.07 * c[2])
-    return [{"hex": f"#{r:02x}{g:02x}{b:02x}", "weight": n} for r, g, b, n in colors]
+    # Match CSS brightness() on the swatches without changing the sampled areas.
+    swatches = []
+    for color in colors:
+        rgb = bytes(min(255, round(value * brightness)) for value in color[:3])
+        swatch = {"hex": "#" + rgb.hex(), "weight": color[3]}
+        if color is accent:
+            swatch["accent"] = True
+        swatches.append(swatch)
+    return swatches
 
 
 def paper_color(colors):
@@ -134,14 +205,30 @@ def import_photo(source, target):
         return settings
 
 
-def album_data(folder):
+def color_sample(image, region=None):
+    """Sample the work inside its frame, independently of the display crop."""
+    box = None
+    if region:
+        x, y, w, h = region
+        if min(x, y) < 0 or min(w, h) <= 0 or x + w > 100 or y + h > 100:
+            raise ValueError(f"Invalid colour sampling area: {region}")
+        box = (image.width * x / 100, image.height * y / 100,
+               image.width * (x + w) / 100, image.height * (y + h) / 100)
+    return image.convert("RGB").resize((64, 64), box=box)
+
+
+def album_data(folder, works=None):
     # Use the same number of samples per frame regardless of resolution or orientation.
     files = sorted(folder.glob("*.webp"))
     if not files:
         raise ValueError(f"No photos found in {folder}")
-    mosaic = Image.new("RGB", (64, 64 * len(files)))
+    mosaic = Image.new("RGB", (64, 64 * len(files))) if works is None else None
     photos = []
     for i, path in enumerate(files):
+        work = (works or {}).get(path.stem, {})
+        region = work.get("sample")
+        if works is not None and path.stem not in works:
+            print(f"Add {path.stem} to the museum list to display it in the gallery.")
         with Image.open(path) as image:
             width, height = image.size
             small = folder / "small" / path.name
@@ -152,15 +239,19 @@ def album_data(folder):
                     image.save(small, quality=84)
                 with Image.open(small) as thumb:
                     small_width = thumb.width
-                    sample = thumb.convert("RGB").resize((64, 64))
+                    sample = color_sample(thumb, region)
             else:
                 small_width = None
-                sample = image.convert("RGB").resize((64, 64))
-        mosaic.paste(sample, (0, i * 64))
+                sample = color_sample(image, region)
+        if mosaic is not None:
+            mosaic.paste(sample, (0, i * 64))
         photos.append({
             "id": path.stem, "width": width, "height": height,
-            "small_width": small_width, "palette": palette(sample),
+            "small_width": small_width,
+            "palette": palette(sample, work.get("brightness", 1), with_accent=True),
         })
+    if mosaic is None:
+        return {"photos": photos}
     colors = palette(mosaic)
     return {"paper": paper_color(colors), "palette": colors, "photos": photos}
 
@@ -227,7 +318,18 @@ def main():
                 parser.error("Use the original photo outside the output folder.")
             folder.mkdir(parents=True, exist_ok=True)
             settings[key] = import_photo(source, target)
-        album = album_data(folder)
+        catalogue = ROOT / "_data" / "travel_art" / f"{slug}.json"
+        works = None
+        if parent and catalogue.is_file():
+            museums = json.loads(catalogue.read_text(encoding="utf-8"))
+            works = {work["id"]: work for museum in museums for work in museum["works"]}
+        album = album_data(folder, works)
+        if works is not None:
+            for museum in museums:
+                if museum.get("surprise"):
+                    with Image.open(folder / museum["surprise"]["image"]) as photo:
+                        colors = palette(color_sample(photo), with_accent=True)
+                    album.setdefault("surprise_palettes", {})[museum["id"]] = colors
         for photo in album["photos"]:
             if settings.get(photo["id"]):
                 photo["settings"] = settings[photo["id"]]

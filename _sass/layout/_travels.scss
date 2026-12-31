@@ -183,6 +183,8 @@ body.travel-page {
     letter-spacing: -.03em;
   }
 
+  h2 + a { display: inline-block; margin-top: .7rem; }
+
   .travel-palette {
     position: relative;
     z-index: 1;
@@ -211,14 +213,11 @@ body.travel-page {
   width: 100%;
   margin: 0;
   min-width: 0;
-
-  &--portrait { width: 76%; }
+  transition: none;
 
   @media (min-width: 641px) {
-    // Width = aspect ratio × height. Giving each frame the same ratio for
-    // basis and growth keeps the exposed edges aligned without cropping.
+    // Use the target height for wrapping, then fill the row proportionally.
     flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
-    max-width: calc(var(--ratio) * 560px);
   }
 
   > a { cursor: zoom-in; }
@@ -260,6 +259,136 @@ body.travel-page {
   details[open] + figcaption { margin-top: .6rem; }
 }
 
+// The gallery uses a window onto each photo. The lightbox keeps the full frame.
+.travel-crop {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+
+  img {
+    width: calc(10000% / var(--w));
+    max-width: none;
+    transform: translate(var(--x), var(--y)) rotate(var(--rotation, 0deg));
+  }
+}
+
+#main.travel-album--art {
+  max-width: 980px;
+}
+
+.travel-museums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.1rem;
+  font-size: .86rem;
+  a { text-underline-offset: .24em; }
+}
+
+.travel-museum {
+  container-type: inline-size;
+  scroll-margin-top: calc(#{$masthead-height} + 1rem);
+
+  & + & { margin-top: clamp(3rem, 7vw, 5rem); }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding-top: 1.25rem;
+    margin: 0 0 1.4rem;
+    border-top: 1px solid rgba(42, 52, 57, .18);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    letter-spacing: -.02em;
+  }
+
+  .travel-gallery {
+    --row-height: 45cqw;
+    gap: 2.5rem 1.4rem;
+  }
+
+  figcaption {
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  cite {
+    display: block;
+    margin: .1rem 0 .25rem;
+    font: 1.08rem/1.3 Georgia, "Times New Roman", serif;
+  }
+
+  #main & cite a {
+    color: #263036;
+    text-decoration: none;
+    &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
+  }
+}
+
+.travel-clock, .travel-surprise button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  flex: 0 0 44px;
+  height: 44px;
+  cursor: pointer;
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+
+.travel-clock {
+  margin: -10px 0;
+  color: #92703b;
+  svg { display: block; margin: auto; }
+  &:hover, &:focus-visible { color: #503b1e; }
+}
+
+.travel-surprise {
+  padding: 0;
+  border: 0;
+  margin: auto;
+  width: min(92vw, 38rem, 100dvh);
+  max-height: 94dvh;
+  color: #362b23;
+  background: #fffdf8;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, .24);
+  &::backdrop { background: rgba(22, 20, 17, .64); }
+
+  form { margin: 0; padding: clamp(10px, 2vw, 18px); }
+  img { display: block; width: 100%; height: auto; }
+  @media (max-height: 480px) {
+    // Keep the 4:3 photo and its colour strip aligned above the caption.
+    width: min(92vw, calc((94dvh - 98px) * 4 / 3 + 16px));
+    form { padding: 8px; }
+  }
+  .travel-palette {
+    --strip-height: 5px;
+    summary { gap: 0; }
+    summary span { flex: 1; }
+  }
+
+  &__caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    margin-top: .4rem;
+    span { font: 600 1.15rem/1.4 "Songti SC", "Noto Serif CJK SC", serif; }
+    small { margin-left: auto; font-size: .76rem; color: #705744; }
+    button { color: inherit; font-size: 1.5rem; line-height: 1; }
+    @media (max-width: 440px) {
+      display: grid;
+      grid-template-columns: 1fr 44px;
+      gap: .1rem;
+      small { margin: 0; }
+      button { grid-area: 1 / 2 / 3 / 3; }
+    }
+  }
+}
+
 .travel-settings {
   display: flex;
   flex-wrap: wrap;
@@ -294,7 +423,7 @@ body.travel-page {
   a[rel="next"] { margin-left: auto; }
 }
 
-html:has(.travel-viewer[open]) { overflow: hidden; }
+html:has(.travel-viewer[open], .travel-surprise[open]) { overflow: hidden; }
 
 .travel-viewer {
   background: var(--travel-paper);
@@ -309,16 +438,33 @@ html:has(.travel-viewer[open]) { overflow: hidden; }
 
   &[open] {
     display: grid;
-    grid-template-rows: 3.25rem minmax(0, 1fr) 4rem;
+    grid-template-rows: 3.25rem minmax(0, 1fr) auto 4rem;
     grid-template-columns: 1fr 1fr 1fr;
     place-items: center;
   }
 
-  img {
+  &__stage {
     grid-area: 2 / 1 / 3 / -1;
+    container-type: size;
+    display: grid;
+    place-items: center;
+    place-self: stretch;
+  }
+
+  // Keep the photo boundary level when straightening a frame.
+  &__photo {
+    width: min(100cqw, calc(100cqh * var(--ratio)));
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    transition: none;
+  }
+
+  img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transition: none;
     cursor: zoom-out;
   }
   button {
@@ -330,7 +476,13 @@ html:has(.travel-viewer[open]) { overflow: hidden; }
     height: 48px;
   }
   .travel-close { grid-area: 1 / 3; justify-self: end; }
-  .travel-prev { grid-area: 3 / 1; justify-self: end; }
-  .travel-next { grid-area: 3 / 3; justify-self: start; }
-  div { grid-area: 3 / 2; font-size: .85rem; }
+  &__caption {
+    grid-area: 3 / 1 / 4 / -1;
+    margin: .7rem 1rem 0;
+    font-size: .9rem;
+    text-align: center;
+  }
+  .travel-prev { grid-area: 4 / 1; justify-self: end; }
+  .travel-next { grid-area: 4 / 3; justify-self: start; }
+  div { grid-area: 4 / 2; font-size: .85rem; }
 }

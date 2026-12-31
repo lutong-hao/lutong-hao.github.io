@@ -1,0 +1,185 @@
+[
+  {
+    "id": "louvre",
+    "name": "Musée du Louvre",
+    "short": "Louvre",
+    "works": [
+      {
+        "id": "dscf2848",
+        "title": "Winged Victory of Samothrace",
+        "artist": "Unknown Greek sculptor",
+        "url": "https://collections.louvre.fr/en/ark:/53355/cl010252531",
+        "alt": "The winged marble figure of Nike on the prow of a ship, seen from below",
+        "view": [17, 24, 81, 68],
+        "sample": [47, 38, 32, 37]
+      },
+      {
+        "id": "dscf2864",
+        "title": "Mona Lisa",
+        "artist": "Leonardo da Vinci",
+        "url": "https://collections.louvre.fr/en/ark:/53355/cl010062370",
+        "alt": "A seated woman with folded hands in front of a winding river and distant hills",
+        "view": [12, 22, 76, 65],
+        "sample": [30, 35, 40, 39]
+      },
+      {
+        "id": "dscf2886",
+        "title": "Diana of Versailles",
+        "artist": "Unknown Roman sculptor",
+        "url": "https://collections.louvre.fr/en/ark:/53355/cl010278930",
+        "alt": "Diana reaches for an arrow as a stag bounds beside her",
+        "view": [9, 1, 91, 98],
+        "sample": [31, 9, 44, 73]
+      },
+      {
+        "id": "dscf2891",
+        "title": "Stele of the Code of Hammurabi",
+        "artist": "Unknown Babylonian sculptor",
+        "url": "https://collections.louvre.fr/en/ark:/53355/cl010174436",
+        "alt": "A dark stone stele with a carved scene above lines of cuneiform",
+        "view": [31, 6, 69, 94],
+        "sample": [54, 16, 22, 75]
+      }
+    ]
+  },
+  {
+    "id": "orangerie",
+    "name": "Musée de l’Orangerie",
+    "short": "Orangerie",
+    "works": [
+      {
+        "id": "dscf2947",
+        "title": "Water Lilies — Morning",
+        "artist": "Claude Monet",
+        "detail": true,
+        "url": "https://www.musee-orangerie.fr/fr/oeuvres/matin-196303",
+        "alt": "Willow leaves bending over clusters of water lilies on violet water",
+        "view": [0, 7, 100, 82],
+        "sample": [0, 17, 100, 63]
+      },
+      {
+        "id": "dscf2950",
+        "title": "Water Lilies — The Clouds",
+        "artist": "Claude Monet",
+        "detail": true,
+        "url": "https://www.musee-orangerie.fr/fr/oeuvres/les-nuages-196302",
+        "alt": "Pink and amber clouds reflected between dark blue water and scattered lily pads",
+        "view": [0, 8, 100, 90],
+        "sample": [0, 18, 100, 70]
+      },
+      {
+        "id": "dscf2955",
+        "title": "Water Lilies — Clear Morning with Willows",
+        "artist": "Claude Monet",
+        "detail": true,
+        "url": "https://www.musee-orangerie.fr/fr/oeuvres/le-matin-clair-aux-saules-196308",
+        "alt": "A willow trunk and trailing branches silhouetted against a mauve pond",
+        "view": [0, 24, 100, 72],
+        "sample": [0, 33, 100, 54]
+      }
+    ]
+  },
+  {
+    "id": "orsay",
+    "name": "Musée d’Orsay",
+    "short": "Orsay",
+    "surprise": {
+      "image": "extra/orsay.jpg",
+      "caption": "偶遇毕导",
+      "alt": "A selfie under the glass roof of the Musée d’Orsay"
+    },
+    "works": [
+      {
+        "id": "dscf2768",
+        "title": "Self-Portrait",
+        "artist": "Vincent van Gogh",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/portrait-de-lartiste-747",
+        "alt": "Van Gogh in a blue jacket against swirls of pale blue and green",
+        "view": [4, 16, 94, 72],
+        "sample": [24, 31, 53, 43]
+      },
+      {
+        "id": "dscf2771",
+        "title": "Starry Night over the Rhône",
+        "artist": "Vincent van Gogh",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/la-nuit-etoilee-78696",
+        "alt": "Golden lights reflected in the Rhône beneath a starry sky",
+        "view": [11, 2, 77, 97],
+        "sample": [23, 21, 52, 60]
+      },
+      {
+        "id": "dscf2784",
+        "title": "The Water Lily Pond, Green Harmony",
+        "artist": "Claude Monet",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/le-bassin-aux-nympheas-harmonie-verte-1175",
+        "alt": "The arched Japanese footbridge over the lily pond at Giverny",
+        "view": [22.5, 3, 60.5, 89],
+        "sample": [31, 17, 43, 61]
+      },
+      {
+        "id": "dscf2810",
+        "title": "Blue Water Lilies",
+        "artist": "Claude Monet",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/nympheas-bleus-1172",
+        "alt": "Pale water lilies floating among vertical reflections of green branches",
+        "view": [19, 5, 63, 95],
+        "sample": [26, 16, 49, 73]
+      },
+      {
+        "id": "dscf2789",
+        "title": "Rouen Cathedral, the Portal and Saint-Romain Tower, Full Sunlight",
+        "artist": "Claude Monet",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/la-cathedrale-de-rouen-le-portail-et-la-tour-saint-romain-plein-soleil-1285",
+        "alt": "The pale sunlit façade of Rouen Cathedral against a blue sky",
+        "view": [6, 8, 91, 82],
+        "rotation": -1.1,
+        "sample": [21, 19, 61, 60]
+      },
+      {
+        "id": "dscf2791",
+        "title": "Rouen Cathedral, the Portal and Saint-Romain Tower, Morning Effect",
+        "artist": "Claude Monet",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/la-cathedrale-de-rouen-le-portail-et-la-tour-saint-romain-effet-du-matin-1289",
+        "alt": "The west front of Rouen Cathedral in hazy blue morning light",
+        "view": [4, 7, 93, 87],
+        "sample": [18, 18, 65, 64]
+      },
+      {
+        "id": "dscf2795",
+        "title": "Woman with a Parasol, Facing Right",
+        "artist": "Claude Monet",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/essai-de-figure-en-plein-air-femme-lombrelle-tournee-vers-la-droite-1183",
+        "alt": "A woman turned to the right beneath a parasol, her blue scarf blowing in the wind",
+        "view": [8, 10.5, 81, 77],
+        "sample": [22, 24, 52, 51]
+      },
+      {
+        "id": "dscf2794",
+        "title": "Woman with a Parasol, Facing Left",
+        "artist": "Claude Monet",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/essai-de-figure-en-plein-air-femme-lombrelle-tournee-vers-la-gauche-1182",
+        "alt": "A woman facing left beneath a parasol with a green lining on a grassy slope",
+        "view": [0, 3, 95, 88],
+        "sample": [18, 18, 59, 58]
+      },
+      {
+        "id": "dscf2803",
+        "title": "Study of a Torso, Sunlight Effect",
+        "artist": "Pierre-Auguste Renoir",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/etude-1094",
+        "alt": "Dappled sunlight falling on a seated woman against green foliage",
+        "view": [1, 17, 81, 68],
+        "sample": [16, 29, 51, 43]
+      },
+      {
+        "id": "dscf2818",
+        "title": "Woman with a Parasol",
+        "artist": "Aristide Maillol",
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/la-femme-lombrelle-8033",
+        "alt": "A woman in a pink dress holding her hat on a windy beach",
+        "view": [6.5, 12, 86.5, 76.5],
+        "sample": [15, 21, 69, 59]
+      }
+    ]
+  }
+]

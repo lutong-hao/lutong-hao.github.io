@@ -1,0 +1,36 @@
+{% assign photo = include.photo %}
+{% assign work = include.work %}
+{% assign caption = page.captions[photo.id] %}
+{% capture label %}{{ page.title }} · {{ include.index }}{% endcapture %}
+{% assign alt = work.alt | default: page.alt[photo.id] | default: caption | default: label %}
+{% assign filename = photo.id | append: '.webp' %}
+{% assign full = folder | append: filename | relative_url %}
+{% assign ratio = photo.width | times: 1.0 | divided_by: photo.height %}
+{% if work.view %}
+  {% assign ratio = ratio | times: work.view[2] | divided_by: work.view[3] %}
+{% endif %}
+<figure class="travel-frame" style="--ratio: {{ ratio }}">
+  <a href="{{ full }}" aria-label="Enlarge {{ work.title | default: alt | escape }}"
+     {% if work.view %}class="travel-crop" style="--x: -{{ work.view[0] }}%; --y: -{{ work.view[1] }}%; --w: {{ work.view[2] }}"{% endif %}>
+    <img src="{{ full }}" width="{{ photo.width }}" height="{{ photo.height }}"
+         {% if work.rotation or work.brightness %}
+         style="{% if work.rotation %}--rotation: {{ work.rotation }}deg;{% endif %}{% if work.brightness %}filter: brightness({{ work.brightness }});{% endif %}"
+         {% endif %}
+         {% if photo.small_width %}
+         srcset="{{ folder | append: 'small/' | append: filename | relative_url }} {{ photo.small_width }}w, {{ full }} {{ photo.width }}w"
+         sizes="auto, (max-width: 640px) 92vw, 50vw"
+         {% endif %}
+         alt="{{ alt | escape }}" loading="lazy" decoding="async">
+  </a>
+  {% if work %}
+    {% include travel-palette.html colors=photo.palette label=work.title %}
+    <figcaption>
+      <cite><a href="{{ work.url | escape }}">{{ work.title | escape }}</a>{% if work.detail %} (detail){% endif %}</cite>
+      <span>{{ work.artist | escape }}</span>
+    </figcaption>
+  {% else %}
+    {% assign film = page.film_simulations[photo.id] | default: photo.settings.film | default: page.film_simulation %}
+    {% include travel-palette.html colors=photo.palette label=alt settings=photo.settings film=film %}
+    {% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
+  {% endif %}
+</figure>

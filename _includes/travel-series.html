@@ -5,7 +5,9 @@
     {% include travel-cover.html trip=series album=series_album %}
     <div>
       <h2>{{ series.title | escape }}</h2>
-      {% include travel-palette.html colors=series_album.palette label=series.title %}
+      {% if series_album.palette %}
+        {% include travel-palette.html colors=series_album.palette label=series.title %}
+      {% endif %}
       <a href="{{ series.url | relative_url }}" aria-label="View series: {{ series.title | escape }}">View series →</a>
     </div>
   </article>

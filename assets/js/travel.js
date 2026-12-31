@@ -3,17 +3,45 @@
   const viewer = document.querySelector(".travel-viewer");
   if (!viewer || !viewer.showModal) return;
 
+  // The clock opens a separate keepsake outside the artwork sequence.
+  document.querySelectorAll(".travel-clock").forEach(clock => {
+    const surprise = document.getElementById(clock.getAttribute("aria-controls"));
+    clock.hidden = false;
+    clock.addEventListener("click", () => surprise.showModal());
+    surprise.addEventListener("click", event => {
+      if (event.target === surprise) surprise.close();
+    });
+    surprise.addEventListener("close", () => {
+      surprise.querySelector("details").open = false;
+      surprise.scrollTop = 0;
+    });
+  });
+
   const links = [...document.querySelectorAll(".travel-frame > a")];
   const image = viewer.querySelector("img");
   const prev = viewer.querySelector(".travel-prev");
   const next = viewer.querySelector(".travel-next");
   const count = viewer.querySelector("div");
+  const caption = viewer.querySelector(".travel-viewer__caption");
   let current = 0;
 
   function show(index) {
     current = (index + links.length) % links.length;
-    image.alt = links[current].querySelector("img").alt;
+    const preview = links[current].querySelector("img");
+    image.alt = preview.alt;
+    image.style.filter = preview.style.filter;
+    const ratio = preview.getAttribute("width") / preview.getAttribute("height");
+    image.parentElement.style.setProperty("--ratio", ratio);
+    const rotation = preview.style.getPropertyValue("--rotation");
+    // Enlarge just enough to keep the rotated corners outside the photo.
+    const radians = Math.abs(parseFloat(rotation) || 0) * Math.PI / 180;
+    const scale = Math.cos(radians) + Math.sin(radians) * Math.max(ratio, 1 / ratio);
+    image.style.transform = rotation ? `rotate(${rotation}) scale(${scale})` : "";
     image.src = links[current].href;
+    if (caption) {
+      const lines = links[current].parentElement.querySelectorAll("figcaption > *");
+      caption.textContent = Array.from(lines, line => line.textContent.trim()).join(" · ");
+    }
     count.textContent = (current + 1) + " / " + links.length;
   }
 

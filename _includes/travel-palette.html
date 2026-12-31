@@ -3,13 +3,15 @@
 <details class="travel-palette">
   <summary aria-label="{% if include.settings or include.film %}Colours and camera settings for{% else %}Colours of{% endif %} {{ include.label | escape }}">
     {% for color in include.colors %}
-      {% capture info %}{{ color.hex | upcase }} · {{ color.weight | times: 100.0 | divided_by: total | round: 1 }}%{% endcapture %}
+      {% capture info %}{{ color.hex | upcase }} · {{ color.weight | times: 100.0 | divided_by: total | round: 1 }}%{% if color.accent %} · Accent colour{% endif %}{% endcapture %}
       <span style="--weight: {{ color.weight }}; --swatch: {{ color.hex }}" title="{{ info }}"></span>
     {% endfor %}
   </summary>
   <div class="travel-palette__key">
     {% for color in include.colors %}
-      <span style="--swatch: {{ color.hex }}">{{ color.hex | upcase }} <span class="travel-palette__share">{{ color.weight | times: 100.0 | divided_by: total | round: 1 }}%</span></span>
+      <span style="--swatch: {{ color.hex }}">{{ color.hex | upcase }}
+        <span class="travel-palette__share">{{ color.weight | times: 100.0 | divided_by: total | round: 1 }}%{% if color.accent %}<sup role="img" aria-label="Accent colour" title="Accent colour">✦</sup>{% endif %}</span>
+      </span>
     {% endfor %}
   </div>
   {% if include.settings or include.film %}

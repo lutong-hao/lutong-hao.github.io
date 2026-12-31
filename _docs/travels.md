@@ -64,6 +64,23 @@ python3 scripts/travel.py barcelona/sagrada-familia "$photos/sagrada-familia" --
 
 目前支持一层子相册，专题短名 `small` 留给缩略图目录。后续可只更新其中一组。发布时，专题的描述、数据和网页图片分别在 `_travels/barcelona/sagrada-familia.md`、`_data/travel_series/barcelona/sagrada-familia.json` 和 `images/travels/barcelona/sagrada-familia/`。
 
+### 按博物馆整理作品
+
+巴黎的五张城市照和馆内作品分开导入。原片目录名可以有空格，网址用连字符。
+
+```sh
+photos="$HOME/Desktop/random/paris"
+python3 scripts/travel.py paris "$photos" --title "Paris" --date 2025-06-14
+python3 scripts/travel.py paris/art-gallery "$photos/art gallery" --title "Art Gallery" --date 2025-06-14
+```
+
+[作品清单](../_data/travel_art/paris/art-gallery.json) 决定博物馆、作品顺序和图注。每个作品的 `id` 对应脚本输出的照片 ID，`title` 和 `artist` 写作品名和作者，`url` 链到馆方记录，`alt` 描述画面。只拍到作品局部时加 `"detail": true`。新照片要加入相应馆的 `works` 才会显示。城市和专题的封面仍由网站主人挑选。
+
+- `view` 控制列表里的裁切，`sample` 控制色条的取样区域。绘画尽量只选内框里的画面取色。两者都按原照片的百分比写成 `[左边距, 上边距, 宽度, 高度]`，例如 `[10, 5, 80, 90]`。
+- 画框倾斜时，可用 `"rotation": -1.1` 让列表和大图逆时针旋转 1.1°。大图会略微放大以去除旋转产生的空角，原片不变。
+- `brightness` 调整作品在列表和大图里的亮度，默认为 1。例如 `1.18` 表示提亮 18%。修改 `brightness`、`sample` 或添加清单条目后，运行 `python3 scripts/travel.py paris/art-gallery` 同步色条。作品专题使用白底，展开色条时隐藏拍摄参数。
+- 奥赛小钟对应博物馆条目中的 `surprise`，合照放在 `images/travels/paris/art-gallery/extra/` 下，单独显示，不计入作品顺序。重算专题时会自动提取合照的色条。发布后，彩蛋照片也可以通过图片链接直接访问。
+
 ## 2. 追加或替换照片
 
 追加一张、多张或者重新导入整个文件夹都可以。
@@ -79,7 +96,11 @@ python3 scripts/travel.py lake-como "$HOME/Pictures/Lake Como"
 python3 scripts/travel.py lake-como "$HOME/Pictures/Lake Como/04.jpg" --replace
 ```
 
-每次导入都会重新计算地点色条和浅色背景。每张照片贡献相同数量的颜色样本。
+### 照片色条和地点色条
+
+每次导入都会自动为单张照片尝试 **4 个主色 + 1 个强调色**，无需手动指定。脚本在 64 × 64 个采样点中寻找饱和度较高、占比在 0.75% 到 15% 之间的相近颜色。只有它和其余四个主色有明显区别时才会入选。找不到合适的强调色时，沿用原来的五主色算法。近似色仍会合并。
+
+色块从深到浅等宽排列。点击后显示色号和采样占比，✦ 标出强调色。每个采样点只计算一次。地点色条和浅色背景仍使用所有照片的等量采样，独立计算。只想更新现有色条时，运行 `python3 scripts/travel.py prague` 这样的命令即可，无需重新导入原图。
 
 ### 拍摄参数和富士胶片模拟
 
@@ -120,7 +141,7 @@ alt:
 可以在这里写 Markdown 游记，文字会出现在照片上方。
 ```
 
-用脚本打印的 **Photo IDs** 指定照片，保留引号，不带扩展名。比如 `01.JPG` 对应 `"01"`，`Lake View.jpg` 对应 `"lake-view"`。图注显示在色条下面，`alt` 给读屏软件描述画面。封面按 3:2 居中裁切，点进相册会看到原构图。
+用脚本打印的 **Photo IDs** 指定照片，保留引号，不带扩展名。比如 `01.JPG` 对应 `"01"`，`Lake View.jpg` 对应 `"lake-view"`。图注显示在色条下面，`alt` 给读屏软件描述画面。城市封面默认按 3:2 居中裁切，点进相册会看到原构图。可在 `cover` 下方用 `cover_position: "center top"` 对齐照片顶部，例如[巴黎](../_travels/paris.md)的铁塔塔尖。后续追加照片时同时保留封面和取景位置。
 
 ## 4. 预览和发布
 

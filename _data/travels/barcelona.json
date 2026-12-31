@@ -30,24 +30,25 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#190e09",
-          "weight": 1221
+          "hex": "#21110a",
+          "weight": 1511
         },
         {
-          "hex": "#542f14",
-          "weight": 1003
+          "hex": "#68401e",
+          "weight": 1196
         },
         {
-          "hex": "#795841",
-          "weight": 1080
+          "hex": "#896b57",
+          "weight": 907
         },
         {
-          "hex": "#b38f69",
-          "weight": 580
+          "hex": "#8faef3",
+          "weight": 66,
+          "accent": true
         },
         {
-          "hex": "#b1bade",
-          "weight": 212
+          "hex": "#c2aa98",
+          "weight": 416
         }
       ],
       "settings": {
@@ -64,24 +65,25 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#372e30",
-          "weight": 1012
+          "hex": "#352724",
+          "weight": 703
         },
         {
-          "hex": "#665958",
-          "weight": 1107
+          "hex": "#524d54",
+          "weight": 1114
         },
         {
-          "hex": "#a08b83",
-          "weight": 616
+          "hex": "#957c72",
+          "weight": 872
         },
         {
-          "hex": "#62aeda",
-          "weight": 563
+          "hex": "#65b1dc",
+          "weight": 592,
+          "accent": true
         },
         {
-          "hex": "#cddfea",
-          "weight": 798
+          "hex": "#cddce5",
+          "weight": 815
         }
       ],
       "settings": {
@@ -98,24 +100,25 @@
       "small_width": 1200,
       "palette": [
         {
-          "hex": "#090711",
-          "weight": 1101
+          "hex": "#090a1b",
+          "weight": 1630
         },
         {
-          "hex": "#111734",
-          "weight": 821
+          "hex": "#2e2d3f",
+          "weight": 455
         },
         {
-          "hex": "#474454",
-          "weight": 270
+          "hex": "#42578f",
+          "weight": 114,
+          "accent": true
         },
         {
-          "hex": "#848395",
-          "weight": 200
+          "hex": "#847d84",
+          "weight": 190
         },
         {
           "hex": "#dce1f2",
-          "weight": 1704
+          "weight": 1707
         }
       ],
       "settings": {

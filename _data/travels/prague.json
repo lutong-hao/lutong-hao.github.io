@@ -234,24 +234,25 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#21323b",
-          "weight": 462
+          "hex": "#27353d",
+          "weight": 556
         },
         {
-          "hex": "#5c5455",
-          "weight": 943
+          "hex": "#5f5c60",
+          "weight": 1202
         },
         {
-          "hex": "#6c727c",
-          "weight": 714
+          "hex": "#b37153",
+          "weight": 280,
+          "accent": true
         },
         {
-          "hex": "#a37a65",
-          "weight": 784
+          "hex": "#8b7d77",
+          "weight": 873
         },
         {
           "hex": "#c0c4c6",
-          "weight": 1193
+          "weight": 1185
         }
       ],
       "settings": {
@@ -268,24 +269,25 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#4a4945",
-          "weight": 506
+          "hex": "#484845",
+          "weight": 485
         },
         {
-          "hex": "#717076",
-          "weight": 940
+          "hex": "#786d6b",
+          "weight": 1204
         },
         {
-          "hex": "#a06c53",
-          "weight": 830
+          "hex": "#af6d4f",
+          "weight": 453,
+          "accent": true
         },
         {
-          "hex": "#9f9088",
-          "weight": 758
+          "hex": "#9a8c85",
+          "weight": 876
         },
         {
           "hex": "#babcbd",
-          "weight": 1062
+          "weight": 1078
         }
       ],
       "settings": {

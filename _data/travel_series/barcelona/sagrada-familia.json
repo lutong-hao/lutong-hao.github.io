@@ -30,24 +30,25 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#321f09",
-          "weight": 1437
+          "hex": "#342009",
+          "weight": 1575
         },
         {
-          "hex": "#604715",
-          "weight": 1318
+          "hex": "#4441e4",
+          "weight": 355,
+          "accent": true
         },
         {
-          "hex": "#4845d8",
-          "weight": 476
+          "hex": "#624e1d",
+          "weight": 1426
         },
         {
-          "hex": "#555d59",
-          "weight": 717
+          "hex": "#535977",
+          "weight": 599
         },
         {
-          "hex": "#c6974d",
-          "weight": 148
+          "hex": "#c69b4f",
+          "weight": 141
         }
       ],
       "settings": {

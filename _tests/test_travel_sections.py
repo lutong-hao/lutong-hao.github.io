@@ -26,6 +26,14 @@ class TravelSectionTest(unittest.TestCase):
         self.assertTrue(all(p["palette"] for p in album["sections"][0]["photos"]))
         self.assertEqual({key: album[key] for key in city}, city)
 
+    def test_display_order_preserves_colours_and_appends_new_photos(self):
+        for key, colour in [("01", "red"), ("02", "blue"), ("03", "grey"), ("04", "green")]:
+            Image.new("RGB", (64, 64), colour).save(self.folder / f"{key}.webp")
+        original = album_data(self.folder)
+        album = album_data(self.folder, order=["03", "01"])
+        self.assertEqual([p["id"] for p in album["photos"]], ["03", "01", "02", "04"])
+        self.assertEqual(album["palette"], original["palette"])
+
     def test_web_crop_does_not_change_the_source(self):
         source = self.folder / "original.png"
         image = Image.new("RGB", (100, 200), "red")

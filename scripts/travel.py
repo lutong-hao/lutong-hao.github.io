@@ -256,7 +256,7 @@ def color_sample(image, region=None):
     return image.convert("RGB").resize((64, 64), box=box)
 
 
-def album_data(folder, works=None, sections=None):
+def album_data(folder, works=None, sections=None, order=None):
     if sections and works is not None:
         raise ValueError("Inline sections require a regular travel album.")
     paths = {path.stem: path for path in sorted(folder.glob("*.webp"))}
@@ -305,6 +305,10 @@ def album_data(folder, works=None, sections=None):
         }
 
     photos = [photo_data(path, i) for i, path in enumerate(files)]
+    # Keep sampling independent of display order and append new photos in filename order.
+    if order:
+        positions = {key: i for i, key in enumerate(order)}
+        photos.sort(key=lambda photo: positions.get(photo["id"], len(order)))
     if mosaic is None:
         return {"photos": photos}
     colors = palette(mosaic)
@@ -412,7 +416,7 @@ def main():
         if parent and catalogue.is_file():
             museums = json.loads(catalogue.read_text(encoding="utf-8"))
             works = {work["id"]: work for museum in museums for work in museum["works"]}
-        album = album_data(folder, works, edits.get("sections"))
+        album = album_data(folder, works, edits.get("sections"), edits.get("order"))
         if extra:
             album["surprises"] = {slug: surprise_data(extra)}
         if works is not None:

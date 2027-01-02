@@ -10,12 +10,15 @@
   {% if cover.small_width %}
     {% assign cover_src = cover_folder | append: 'small/' | append: file | relative_url %}
   {% endif %}
+  {% assign correction = include.trip.framing[cover.id].transform %}
+  {% if correction %}<span class="travel-correction" style="--correction: {{ correction | escape }}">{% endif %}
   <img src="{{ cover_src }}" alt="" loading="lazy"
        {% if include.trip.cover_position %}style="object-position: {{ include.trip.cover_position | escape }}"{% endif %}
        {% if cover.small_width %}
        srcset="{{ cover_src }} {{ cover.small_width }}w, {{ full_cover }} {{ cover.width }}w"
        sizes="auto, 55vw"
        {% endif %}>
+  {% if correction %}</span>{% endif %}
 {% elsif include.trip.cover %}
   <img src="{{ include.trip.cover | relative_url | escape }}" alt="" loading="lazy">
 {% endif %}

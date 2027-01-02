@@ -60,10 +60,11 @@
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    margin-bottom: .65rem;
+    margin-bottom: 0;
   }
 
   &__caption {
+    margin-top: .65rem;
     display: flex;
     flex-wrap: wrap;
     gap: .2rem .8rem;
@@ -351,6 +352,15 @@ body.travel-page {
   details[open] + figcaption { margin-top: .6rem; }
 }
 
+// Measure perspective against the visible photo width in every layout.
+.travel-correction {
+  display: block;
+  container-type: inline-size;
+  overflow: hidden;
+
+  img { transform: var(--correction); }
+}
+
 // The gallery uses a window onto each photo. The lightbox keeps the full frame.
 .travel-crop {
   display: block;
@@ -561,6 +571,7 @@ html:has(.travel-viewer[open], .travel-surprise[open]) { overflow: hidden; }
   // Keep the photo boundary level when straightening a frame.
   &__photo {
     width: min(100cqw, calc(100cqh * var(--ratio)));
+    container-type: inline-size;
     aspect-ratio: var(--ratio);
     overflow: hidden;
     transition: none;

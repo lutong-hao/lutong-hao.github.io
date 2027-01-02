@@ -12,7 +12,8 @@
 {% endif %}
 <figure class="travel-frame" style="--ratio: {{ ratio }}">
   <a href="{{ full }}" aria-label="Enlarge {{ work.title | default: alt | escape }}"
-     {% if framing.view %}class="travel-crop" style="--x: -{{ framing.view[0] }}%; --y: -{{ framing.view[1] }}%; --w: {{ framing.view[2] }}"{% endif %}>
+     {% if framing.view %}class="travel-crop" style="--x: -{{ framing.view[0] }}%; --y: -{{ framing.view[1] }}%; --w: {{ framing.view[2] }}"
+     {% elsif framing.transform %}class="travel-correction" style="--correction: {{ framing.transform | escape }}"{% endif %}>
     <img src="{{ full }}" width="{{ photo.width }}" height="{{ photo.height }}"
          {% if framing.rotation or work.brightness %}
          style="{% if framing.rotation %}--rotation: {{ framing.rotation }}deg;{% endif %}{% if work.brightness %}filter: brightness({{ work.brightness }});{% endif %}"

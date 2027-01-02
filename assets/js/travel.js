@@ -36,7 +36,9 @@
     // Enlarge just enough to keep the rotated corners outside the photo.
     const radians = Math.abs(parseFloat(rotation) || 0) * Math.PI / 180;
     const scale = Math.cos(radians) + Math.sin(radians) * Math.max(ratio, 1 / ratio);
-    image.style.transform = rotation ? `rotate(${rotation}) scale(${scale})` : "";
+    image.style.transform = rotation
+      ? `rotate(${rotation}) scale(${scale})`
+      : links[current].style.getPropertyValue("--correction");
     image.src = links[current].href;
     if (caption) {
       const lines = links[current].parentElement.querySelectorAll("figcaption > *");

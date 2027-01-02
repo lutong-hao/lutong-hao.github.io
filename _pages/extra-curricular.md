@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Miscellaneous"
+hide_title: true
 permalink: /extra-curricular/
 author_profile: true
 fencing:

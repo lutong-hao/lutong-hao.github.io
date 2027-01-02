@@ -32,8 +32,12 @@
       {% if work.location %}<span>{{ work.location | escape }}</span>{% endif %}
     </figcaption>
   {% else %}
-    {% assign film = page.film_simulations[photo.id] | default: photo.settings.film | default: page.film_simulation %}
-    {% include travel-palette.html colors=photo.palette label=alt settings=photo.settings film=film %}
+    {% if page.show_camera_settings == false %}
+      {% include travel-palette.html colors=photo.palette label=alt %}
+    {% else %}
+      {% assign film = page.film_simulations[photo.id] | default: photo.settings.film | default: page.film_simulation %}
+      {% include travel-palette.html colors=photo.palette label=alt settings=photo.settings film=film %}
+    {% endif %}
     {% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
   {% endif %}
 </figure>

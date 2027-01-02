@@ -4,6 +4,7 @@ title: "Yunnan"
 date: 2022-08-21
 cover: "img_7609"
 cover_position: "center 15%"
+show_camera_settings: false
 gallery_row_height: "26%"
 framing:
   img_6727:

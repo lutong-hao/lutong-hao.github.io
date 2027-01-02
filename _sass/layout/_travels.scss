@@ -31,6 +31,190 @@
   }
 }
 
+.travel-map {
+  margin: 1rem 6%;
+  --land: #d8e2e4;
+  --country: #526973;
+
+  [data-theme="dark"] & { --land: #77898e; --country: #fff; }
+  &[hidden], [hidden] { display: none; }
+
+  &__views {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(.6rem, 3vw, 1rem);
+    margin-bottom: .5rem;
+
+    button {
+      padding: .3rem .1rem;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: .8rem;
+      cursor: pointer;
+
+      &:hover, &[aria-pressed="true"] { border-bottom-color: currentColor; }
+      &[aria-pressed="true"] { font-weight: 600; }
+    }
+  }
+
+  &__frame {
+    position: relative;
+    width: 80%;
+    margin-inline: auto;
+  }
+
+  &__zoom {
+    position: absolute;
+    z-index: 2;
+    top: 4px;
+    // Use the side margin on small maps to leave room for the easternmost pins.
+    right: clamp(-30px, calc(9% - 47px), 6px);
+    display: grid;
+    border-radius: 5px;
+    background: var(--global-bg-color);
+    box-shadow: 0 1px 5px rgba(32, 59, 72, .23);
+
+    button {
+      width: 32px;
+      height: 32px;
+      background: none;
+      color: inherit;
+      border: none;
+      padding: 0;
+      font: 20px/1 $global-font-family;
+      touch-action: manipulation;
+      &:first-child { border-radius: 5px 5px 0 0; }
+      &:last-child {
+        border-top: 1px solid var(--global-border-color);
+        border-radius: 0 0 5px 5px;
+      }
+      &:enabled:hover { background: rgba(130, 150, 160, .18); }
+      &:disabled { opacity: .35; cursor: default; }
+    }
+  }
+
+  &__canvas {
+    position: relative;
+    user-select: none;
+    touch-action: none;
+    &:focus-visible { outline: 1px solid var(--global-link-color); outline-offset: 3px; }
+    &.can-pan { cursor: grab; }
+    &.is-dragging { cursor: grabbing; }
+  }
+
+  &__canvas.is-zoomed {
+    svg { stroke-width: 1px; }
+  }
+
+  &__countries {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .035em;
+    color: var(--country);
+
+    span {
+      position: absolute;
+      transition: none;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      text-shadow: 0 0 3px var(--global-bg-color);
+    }
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    fill: var(--land);
+    stroke: var(--global-bg-color);
+    stroke-width: .6px;
+  }
+
+  &__point {
+    position: absolute;
+    // Switch coordinates in the same frame as the SVG viewBox.
+    transition: none;
+    width: 28px;
+    height: 28px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+
+    &::before {
+      content: "";
+      width: var(--disc);
+      height: var(--disc);
+      border-radius: 50%;
+      background: var(--wheel, #40677e);
+      border: 1px solid white;
+      box-shadow: 0 0 0 .6px rgba(32, 59, 72, .5);
+      pointer-events: none;
+    }
+
+    &.is-active {
+      z-index: 1;
+      &::before {
+        width: 26px;
+        height: 26px;
+        border-width: 2px;
+        box-shadow: 0 1px 5px rgba(25, 44, 51, .45);
+      }
+    }
+  }
+
+  &__label {
+    position: absolute;
+    z-index: 3;
+    transform: translateX(-50%);
+    padding: .3rem .65rem;
+    width: max-content;
+    max-width: 100%;
+    border-radius: 4px;
+    background: #283b43;
+    color: white;
+    font-size: .8rem;
+    font-weight: 500;
+    pointer-events: none;
+
+    &:has(a) {
+      display: grid;
+      padding: .25rem;
+      grid-template-columns: 1fr;
+      pointer-events: auto;
+    }
+
+    &:has(a:nth-child(4)) { grid-template-columns: 1fr 1fr; }
+
+    .archive & a {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 44px;
+      color: inherit;
+      padding: .55rem;
+      text-decoration: none;
+
+      &::before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--wheel, #40677e);
+        border: 1px solid white;
+      }
+    }
+  }
+}
+
 .travel-grid {
   display: grid;
   margin-inline: 6%;

@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Florence"
+coordinates: [43.77, 11.26]
+continent: Europe
 date: 2025-07-22
 cover: "06-dscf3665"
 gallery_row_height: "30%"

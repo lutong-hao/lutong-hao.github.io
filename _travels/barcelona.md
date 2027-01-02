@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Barcelona"
+coordinates: [41.39, 2.17]
+continent: Europe
 date: 2024-03-11
 cover: "dscf1210"
 alt:

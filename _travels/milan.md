@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Milan"
+coordinates: [45.46, 9.19]
+continent: Europe
 date: 2025-07-27
 cover: "dscf3819"
 section_credits:

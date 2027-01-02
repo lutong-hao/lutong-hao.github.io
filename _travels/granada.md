@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Granada"
+coordinates: [37.18, -3.60]
+continent: Europe
 date: 2024-03-14
 cover: "dscf1444"
 framing:

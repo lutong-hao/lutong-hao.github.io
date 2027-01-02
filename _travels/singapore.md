@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Singapore"
+coordinates: [1.29, 103.85]
+continent: Asia
 date: 2023-12-28
 cover: "02"
 cover_position: "center 20%"

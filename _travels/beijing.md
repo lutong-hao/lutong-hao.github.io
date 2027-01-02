@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Beijing"
+coordinates: [39.90, 116.41]
+continent: Asia
 date: 2023-12-20
 cover: "02"
 alt:

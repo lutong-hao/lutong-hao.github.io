@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Yunnan"
+coordinates: [25.00, 101.50]
+continent: Asia
 date: 2022-08-21
 cover: "img_7609"
 cover_position: "center 15%"

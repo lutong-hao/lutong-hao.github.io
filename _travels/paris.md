@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Paris"
+coordinates: [48.86, 2.35]
+continent: Europe
 date: 2025-06-14
 cover: "dscf2940"
 cover_position: "center top"

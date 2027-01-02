@@ -1,7 +1,7 @@
 # Academic Pages
 **Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
 
-To add a card or photos to **Others → Travels**, follow the [Travels 工作流](_docs/travels.md).
+To add a card or photos to **Miscellaneous → Travels**, follow the [Travels 工作流](_docs/travels.md).
 
 ![Academic Pages template example](images/homepage.png "Academic Pages template example")
 

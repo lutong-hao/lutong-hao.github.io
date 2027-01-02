@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Others"
+title: "Miscellaneous"
 permalink: /extra-curricular/
 author_profile: true
 fencing:
@@ -38,8 +38,10 @@ I used to be a member of the Oxford University Women's Blues Fencing Team, where
 I love exploring new cities and landscapes, and friends past and present have inspired me to document my travels here as I learn photography. Look out for a few little surprises I've hidden along the way!
 
 {% if site.travels.size > 0 %}
+{% assign trips = site.travels | where_exp: "trip", "trip.travel_parent == nil" | sort: "date" | reverse %}
+{% include travel-map.html trips=trips %}
+
 <div class="travel-grid">
-  {% assign trips = site.travels | where_exp: "trip", "trip.travel_parent == nil" | sort: "date" | reverse %}
   {% for trip in trips %}
     {% assign album = site.data.travels[trip.slug] %}
     <article class="travel-card">

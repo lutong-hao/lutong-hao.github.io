@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Prague"
+coordinates: [50.08, 14.44]
+continent: Europe
 date: 2025-06-17
 cover: "dscf2999"
 alt:

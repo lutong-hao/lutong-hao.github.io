@@ -11,7 +11,7 @@
 ### 每次沿用的约定
 
 1. 核对文件名顺序和拍摄日期。页面按指定年月显示，例如 `June 2025`。只提供年月时，优先用该月最早的拍摄日期排序，缺少日期时用该月 1 日。目录按日期从新到旧排列。
-2. 运行下方的导入命令，在相册 Markdown 中填入选定的 `cover` 和每张照片的英文 `alt` 描述。目录自动生成卡片。封面按 3:2 居中裁切，记录照片 ID，这样追加照片也不会改变封面。
+2. 运行下方的导入命令，在相册 Markdown 中填入选定的 `cover` 和每张照片的英文 `alt` 描述。为主相册补上[地图坐标和大洲](#在世界地图上标注地点)。目录自动生成卡片。封面按 3:2 居中裁切，记录照片 ID，这样追加照片也不会改变封面。
 3. 保留目录的留白和响应式布局。宽屏每行两张卡片，窄屏单列。相册保留横竖图的完整构图，背景取自该地点的照片，保持接近白色。
 4. 地点色条按采样占比分配宽度，卡片上高 8px，相册标题旁高 15px。每张照片下方的色条高 8px，最多 5 个等宽色块。点击后显示色号、占比和可读取的拍摄参数，包括整数全画幅等效焦距。
 5. 在桌面和手机上检查封面、日期、照片顺序、色条展开和大图切换。预览链接见第 4 节。
@@ -37,6 +37,20 @@ python3 scripts/travel.py lake-como "$HOME/Pictures/Lake Como" --title "Lake Com
 短名以小写英文字母开头，可包含数字和连字符。每个相册只用一个短名。也可以给同一城市的不同场景分别建相册，例如 `kyoto-arashiyama` 和 `kyoto-gion`。
 
 如果换电脑后提示缺少 `PIL`，运行 `python3 -m pip install "Pillow>=10"`。导入后，Jekyll 构建和网页浏览都不需要 Python。
+
+### 在世界地图上标注地点
+
+在主相册 Markdown 顶部填写 `coordinates: [纬度, 经度]` 和 `continent`（例如 `Europe` 或 `Asia`）。坐标用十进制度数，南纬和西经为负数。选取城市中心或地区的代表点即可，例如[云南](../_travels/yunnan.md)整本相册只标一个点。该坐标会公开显示，照片无需包含 GPS。
+
+地图沿用卡片的标题、相册链接和色条。圆盘从正上方顺时针排列，扇区大小对应色条占比。更新相册色条后，地图也随之更新。没有坐标时卡片仍会显示，专题子相册不会单独标点。
+
+World 默认以全部地点为中心，最多放大到全图的 1.5 倍。点击右上角的「−」可查看完整世界。大洲按钮会自动框选该区域的地点。重新点击视图名称即可复位。
+
+三个视图都可以用地图右上角的「+」「−」缩放，拖动平移。触屏上双指滑动可平移，张开放大，捏合缩小，也可以边移动边缩放。使用触控板时先将光标移入地图，再用双指操作。键盘聚焦地图后也能用加减键缩放、方向键平移。
+
+底图 [travel-world.svg](../images/travel-world.svg) 由 [Natural Earth 1:50m 国家边界数据](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) 简化得到。底图和[坐标计算](../assets/js/travel-map.js)使用相同的 Kavrayskiy VII 投影，浏览时无需请求外部地图服务。
+
+[国家及地区标注](../_data/travel_countries.json) 也来自这份数据，每行依次为英文名称、标注纬度、标注经度和最低放大倍数。少数标注的位置已微调。按最低倍数从小到大排列，位置冲突时优先显示圆盘和排在前面的名称。窄屏会延后显示部分标注。新增相册无需修改这个文件。
 
 ### 在城市相册里加入专题
 
@@ -159,6 +173,8 @@ layout: travel
 title: "Lake Como"
 date: 2026-05-22
 region: "Lombardy, Italy"
+coordinates: [45.99, 9.26]
+continent: Europe
 cover: "02"
 captions:
   "01": "Morning crossing"
@@ -178,7 +194,9 @@ alt:
 bundle exec jekyll serve
 ```
 
-打开 [Others → Travels](http://localhost:4000/extra-curricular/#travels) 或 [示例路径](http://localhost:4000/travels/lake-como/)。点色条看色号和占比，点照片放大，用左右键切换、Esc 关闭。
+打开 [Miscellaneous → Travels](http://localhost:4000/extra-curricular/#travels) 或 [示例路径](http://localhost:4000/travels/lake-como/)。点色条看色号和占比，点照片放大，用左右键切换、Esc 关闭。
+
+在世界地图和大洲视图里悬停圆盘，核对地点名称和颜色。点击圆盘应进入对应卡片的相册。手机上先轻触圆盘，再点地点名称。相邻地点会一起列出。
 
 发布时把对应地点的三部分一起提交到 GitHub。仓库现有的部署流程在推送到 `master` 时构建站点。
 

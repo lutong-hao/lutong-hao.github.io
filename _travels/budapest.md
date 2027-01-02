@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Budapest"
+coordinates: [47.50, 19.04]
+continent: Europe
 date: 2025-06-19
 cover: "dscf3230"
 alt:

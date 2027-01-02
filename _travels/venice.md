@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Venice"
+coordinates: [45.44, 12.32]
+continent: Europe
 date: 2025-07-20
 cover: "03-img_3751"
 cover_position: "center 77%"

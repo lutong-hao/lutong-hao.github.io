@@ -1,0 +1,33 @@
+{% assign mapped_trips = include.trips | where_exp: "trip", "trip.coordinates.size == 2" %}
+{% if mapped_trips.size > 0 %}
+<nav class="travel-map" aria-label="Travel albums by location" hidden>
+  <div class="travel-map__views" aria-label="Map view" role="group">
+    <button type="button" data-view="" aria-pressed="true">World</button>
+    {% assign continents = mapped_trips | map: "continent" | compact | uniq | sort %}
+    {% for continent in continents %}
+      <button type="button" data-view="{{ continent | escape }}" aria-pressed="false">{{ continent | escape }}</button>
+    {% endfor %}
+  </div>
+  <div class="travel-map__frame">
+    <div class="travel-map__zoom" role="group" aria-label="Map zoom">
+      <button type="button" aria-label="Zoom in" data-zoom="in">+</button>
+      <button type="button" aria-label="Zoom out" data-zoom="out">−</button>
+    </div>
+    <div class="travel-map__canvas" tabindex="0" role="group" aria-label="Map. Drag or use arrow keys to pan. Pinch or use plus and minus to zoom.">
+      <svg viewBox="0 0 3600 2080" aria-hidden="true">
+        <use href="{{ '/images/travel-world.svg' | relative_url }}#land"></use>
+      </svg>
+      <div class="travel-map__countries" aria-hidden="true" data-labels="{{ site.data.travel_countries | jsonify | escape }}"></div>
+      {% for trip in mapped_trips %}
+        <a class="travel-map__point" href="{{ trip.url | relative_url }}"
+           data-lat="{{ trip.coordinates[0] | escape }}" data-lon="{{ trip.coordinates[1] | escape }}"
+           data-continent="{{ trip.continent | escape }}"
+           data-palette="{{ site.data.travels[trip.slug].palette | jsonify | escape }}"
+           aria-label="{{ trip.title | escape }}"></a>
+      {% endfor %}
+      <div class="travel-map__label" hidden></div>
+    </div>
+  </div>
+</nav>
+<script src="{{ '/assets/js/travel-map.js' | relative_url }}" defer></script>
+{% endif %}

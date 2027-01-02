@@ -1,6 +1,8 @@
 ---
 layout: travel
 title: "Seville"
+coordinates: [37.39, -5.99]
+continent: Europe
 date: 2024-03-15
 cover: "dscf1752"
 framing:

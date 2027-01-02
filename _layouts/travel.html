@@ -43,27 +43,36 @@ layout: default
   </header>
   <div class="travel-notes">{{ content }}</div>
   {% if museums %}
-    {% for museum in museums %}
-      <section class="travel-museum" id="{{ museum.id }}" aria-labelledby="{{ museum.id }}-title">
-        <div class="travel-museum__heading">
-          <h2 id="{{ museum.id }}-title">{{ museum.name | escape }}</h2>
-          {% if museum.surprise %}
-            {% include travel-surprise.html item=museum.surprise place=museum.name key=museum.id %}
-          {% endif %}
-        </div>
-        <div class="travel-gallery">
-          {% for work in museum.works %}
-            {% assign photo = album.photos | where: "id", work.id | first %}
-            {% if photo %}
-              {% include travel-frame.html photo=photo work=work index=forloop.index %}
+    <div class="travel-museum-list">
+      {% for museum in museums %}
+        {% assign single = nil %}
+        {% if museum.works.size == 1 %}
+          {% assign single = album.photos | where: "id", museum.works.first.id | first %}
+        {% endif %}
+        <section class="travel-museum{% if single %} travel-museum--single{% endif %}" id="{{ museum.id }}" aria-labelledby="{{ museum.id }}-title"
+                 {% if single %}style="--work-ratio: {{ single.width | times: 1.0 | divided_by: single.height }}"{% endif %}>
+          <div class="travel-museum__heading">
+            <h2 id="{{ museum.id }}-title">{{ museum.name | escape }}</h2>
+            {% if museum.surprise %}
+              {% include travel-surprise.html item=museum.surprise place=museum.name key=museum.id %}
             {% endif %}
-          {% endfor %}
-        </div>
-      </section>
-    {% endfor %}
+          </div>
+          <div class="travel-gallery"
+               {% if page.gallery_row_height %}style="--row-height: {{ page.gallery_row_height | escape }}"{% endif %}>
+            {% for work in museum.works %}
+              {% assign photo = album.photos | where: "id", work.id | first %}
+              {% if photo %}
+                {% include travel-frame.html photo=photo work=work index=forloop.index %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
   {% else %}
     {% assign portraits = album.photos | where_exp: "photo", "photo.height > photo.width" %}
-    <div class="travel-gallery{% if portraits.size == album.photos.size %} travel-gallery--portraits{% endif %}">
+    <div class="travel-gallery{% if portraits.size == album.photos.size %} travel-gallery--portraits{% endif %}"
+         {% if page.gallery_row_height %}style="--row-height: {{ page.gallery_row_height | escape }}"{% endif %}>
       {% for photo in album.photos %}
         {% include travel-frame.html photo=photo index=forloop.index %}
         {% for child in children %}
@@ -78,6 +87,34 @@ layout: default
         {% endunless %}
       {% endfor %}
     </div>
+    {% assign offset = album.photos.size %}
+    {% for section in album.sections %}
+      {% assign credit = page.section_credits[section.title] %}
+      {% assign note = page.section_notes[section.title] %}
+      {% assign section_portraits = section.photos | where_exp: "photo", "photo.height > photo.width" %}
+      <section class="travel-section" id="{{ section.title | slugify }}" aria-labelledby="section-{{ forloop.index }}">
+        <h2 id="section-{{ forloop.index }}">{{ section.title | escape }}</h2>
+        {% if note %}<div class="travel-notes"><p>{{ note | escape }}</p></div>{% endif %}
+        {% if credit %}<figure class="travel-section__work">{% endif %}
+        <div class="travel-gallery{% if section_portraits.size == section.photos.size %} travel-gallery--portraits{% endif %}"
+             {% if page.gallery_row_height %}style="--row-height: {{ page.gallery_row_height | escape }}"{% endif %}>
+          {% for photo in section.photos %}
+            {% assign photo_index = offset | plus: forloop.index %}
+            {% assign artwork = page.artworks[photo.id] %}
+            {% include travel-frame.html photo=photo index=photo_index work=artwork %}
+          {% endfor %}
+        </div>
+        {% if credit %}
+          <figcaption>
+            <cite>{% if credit.url %}<a href="{{ credit.url | escape }}">{{ credit.title | escape }}</a>{% else %}{{ credit.title | escape }}{% endif %}</cite>
+            <span>{{ credit.artist | escape }}</span>
+            <span>{{ credit.location | escape }}</span>
+          </figcaption>
+        </figure>
+        {% endif %}
+      </section>
+      {% assign offset = offset | plus: section.photos.size %}
+    {% endfor %}
   {% endif %}
   <nav class="travel-nav" aria-label="Travel albums">
     {% if parent_trip %}
@@ -95,4 +132,5 @@ layout: default
     {% endif %}
   </nav>
 </main>
-{% include photo-viewer.html title=page.title captions=museums %}
+{% assign viewer_captions = museums | default: page.artworks %}
+{% include photo-viewer.html title=page.title captions=viewer_captions %}

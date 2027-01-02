@@ -7,25 +7,25 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#4a5345",
-          "weight": 506
+          "hex": "#4b5345",
+          "weight": 496
         },
         {
-          "hex": "#667160",
-          "weight": 958
+          "hex": "#66715f",
+          "weight": 952
         },
         {
           "hex": "#93794c",
-          "weight": 415,
+          "weight": 458,
           "accent": true
         },
         {
           "hex": "#7a8575",
-          "weight": 1257
+          "weight": 1247
         },
         {
-          "hex": "#8b9685",
-          "weight": 960
+          "hex": "#8c9685",
+          "weight": 943
         }
       ],
       "settings": {
@@ -42,24 +42,24 @@
       "small_width": 1200,
       "palette": [
         {
-          "hex": "#3b3a36",
-          "weight": 855
+          "hex": "#383733",
+          "weight": 781
         },
         {
-          "hex": "#4e514e",
-          "weight": 1320
+          "hex": "#4d504d",
+          "weight": 1339
         },
         {
-          "hex": "#636860",
-          "weight": 1186
+          "hex": "#626863",
+          "weight": 1208
         },
         {
-          "hex": "#708386",
-          "weight": 619
+          "hex": "#748686",
+          "weight": 632
         },
         {
-          "hex": "#978053",
-          "weight": 116,
+          "hex": "#a08857",
+          "weight": 136,
           "accent": true
         }
       ],
@@ -77,24 +77,24 @@
       "small_width": 1200,
       "palette": [
         {
-          "hex": "#555a51",
-          "weight": 437
+          "hex": "#575d52",
+          "weight": 430
         },
         {
-          "hex": "#70786d",
-          "weight": 872
+          "hex": "#727a6e",
+          "weight": 895
         },
         {
-          "hex": "#868c81",
-          "weight": 1173
+          "hex": "#878d82",
+          "weight": 1149
         },
         {
-          "hex": "#9c9e90",
-          "weight": 1099
+          "hex": "#9d9f91",
+          "weight": 1124
         },
         {
-          "hex": "#b4b49f",
-          "weight": 515
+          "hex": "#b5b4a0",
+          "weight": 498
         }
       ],
       "settings": {
@@ -111,24 +111,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#5d5e61",
-          "weight": 520
+          "hex": "#606063",
+          "weight": 559
         },
         {
-          "hex": "#8b8782",
-          "weight": 1021
+          "hex": "#8f8a84",
+          "weight": 1067
         },
         {
-          "hex": "#a6a09a",
-          "weight": 1288
+          "hex": "#8ca6bf",
+          "weight": 213
         },
         {
-          "hex": "#8ca7c0",
-          "weight": 224
+          "hex": "#a9a39e",
+          "weight": 1303
         },
         {
-          "hex": "#bcb7b3",
-          "weight": 1043
+          "hex": "#beb9b5",
+          "weight": 954
         }
       ],
       "settings": {
@@ -145,24 +145,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#58606d",
-          "weight": 546
+          "hex": "#5b626f",
+          "weight": 607
         },
         {
-          "hex": "#737b89",
-          "weight": 874
+          "hex": "#757d8b",
+          "weight": 969
         },
         {
-          "hex": "#8f9299",
-          "weight": 806
+          "hex": "#95969b",
+          "weight": 920
         },
         {
-          "hex": "#a9a3a0",
-          "weight": 1565
+          "hex": "#aba5a1",
+          "weight": 1371
         },
         {
-          "hex": "#c3b9ac",
-          "weight": 305
+          "hex": "#c6bbae",
+          "weight": 229
         }
       ],
       "settings": {
@@ -179,24 +179,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#403e38",
-          "weight": 305
+          "hex": "#3e3c36",
+          "weight": 288
         },
         {
           "hex": "#736352",
-          "weight": 833
+          "weight": 869
         },
         {
-          "hex": "#8f7e78",
-          "weight": 528
+          "hex": "#90817e",
+          "weight": 621
         },
         {
-          "hex": "#9498a1",
-          "weight": 1335
+          "hex": "#969aa3",
+          "weight": 1311
         },
         {
-          "hex": "#b0abac",
-          "weight": 1095
+          "hex": "#b1abac",
+          "weight": 1007
         }
       ],
       "settings": {
@@ -213,20 +213,20 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#6b6054",
-          "weight": 506
+          "hex": "#695f53",
+          "weight": 442
         },
         {
-          "hex": "#8c776b",
-          "weight": 655
+          "hex": "#8a766a",
+          "weight": 678
         },
         {
-          "hex": "#9d918e",
-          "weight": 648
+          "hex": "#9c908d",
+          "weight": 667
         },
         {
-          "hex": "#a9a5a9",
-          "weight": 1303
+          "hex": "#a9a4a9",
+          "weight": 1325
         },
         {
           "hex": "#b8b4b9",
@@ -247,24 +247,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#54575d",
-          "weight": 415
+          "hex": "#55565c",
+          "weight": 425
         },
         {
-          "hex": "#727778",
-          "weight": 889
+          "hex": "#747878",
+          "weight": 860
         },
         {
-          "hex": "#908a84",
-          "weight": 1312
+          "hex": "#918b84",
+          "weight": 1298
         },
         {
-          "hex": "#a89a92",
-          "weight": 988
+          "hex": "#aa9b92",
+          "weight": 1029
         },
         {
-          "hex": "#c0ada6",
-          "weight": 492
+          "hex": "#c1aea7",
+          "weight": 484
         }
       ],
       "settings": {
@@ -282,23 +282,23 @@
       "palette": [
         {
           "hex": "#494f54",
-          "weight": 437
+          "weight": 439
         },
         {
-          "hex": "#5d6c75",
-          "weight": 974
+          "hex": "#5f6d74",
+          "weight": 984
         },
         {
-          "hex": "#79878a",
-          "weight": 1089
+          "hex": "#7a888b",
+          "weight": 1104
         },
         {
-          "hex": "#8e9ca6",
-          "weight": 1043
+          "hex": "#8f9ea7",
+          "weight": 1044
         },
         {
-          "hex": "#a5b3c4",
-          "weight": 553
+          "hex": "#a6b4c5",
+          "weight": 525
         }
       ],
       "settings": {
@@ -315,24 +315,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#494141",
-          "weight": 372
+          "hex": "#4d4545",
+          "weight": 276
         },
         {
-          "hex": "#9c7d77",
-          "weight": 535
+          "hex": "#9e7e78",
+          "weight": 565
         },
         {
-          "hex": "#8e94a1",
-          "weight": 1284
+          "hex": "#8f95a1",
+          "weight": 1347
         },
         {
-          "hex": "#b2958e",
-          "weight": 1157
+          "hex": "#b3968f",
+          "weight": 1246
         },
         {
-          "hex": "#b6a6a8",
-          "weight": 748
+          "hex": "#b7a7a9",
+          "weight": 662
         }
       ],
       "settings": {
@@ -349,24 +349,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#816c56",
-          "weight": 865
+          "hex": "#745a3d",
+          "weight": 360
         },
         {
-          "hex": "#a29281",
-          "weight": 732
+          "hex": "#8c7863",
+          "weight": 1510
         },
         {
-          "hex": "#c1bab5",
-          "weight": 834
+          "hex": "#a79887",
+          "weight": 1046
         },
         {
-          "hex": "#d5d1ce",
-          "weight": 1232
+          "hex": "#c4bbb2",
+          "weight": 688
         },
         {
-          "hex": "#eae8e7",
-          "weight": 433
+          "hex": "#e9e5e3",
+          "weight": 492
         }
       ],
       "settings": {
@@ -383,24 +383,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#554135",
-          "weight": 1104
+          "hex": "#544134",
+          "weight": 1076
         },
         {
-          "hex": "#6f5745",
+          "hex": "#6e5645",
           "weight": 1188
         },
         {
-          "hex": "#937357",
-          "weight": 752
+          "hex": "#917155",
+          "weight": 731
         },
         {
-          "hex": "#ae9c7f",
-          "weight": 748
+          "hex": "#ae9c7e",
+          "weight": 785
         },
         {
-          "hex": "#e6ba88",
-          "weight": 304
+          "hex": "#e6ba89",
+          "weight": 316
         }
       ],
       "settings": {
@@ -417,24 +417,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#68564a",
-          "weight": 344
+          "hex": "#756359",
+          "weight": 353
         },
         {
-          "hex": "#8b796e",
-          "weight": 895
+          "hex": "#938176",
+          "weight": 1077
         },
         {
-          "hex": "#a09189",
-          "weight": 1229
+          "hex": "#a2948c",
+          "weight": 1289
         },
         {
-          "hex": "#b3a9a5",
-          "weight": 1036
+          "hex": "#b2a9a6",
+          "weight": 905
         },
         {
-          "hex": "#c7c6c9",
-          "weight": 592
+          "hex": "#c7c5c6",
+          "weight": 472
         }
       ],
       "settings": {
@@ -451,24 +451,24 @@
       "small_width": 800,
       "palette": [
         {
-          "hex": "#141413",
-          "weight": 658
+          "hex": "#131210",
+          "weight": 992
         },
         {
-          "hex": "#222527",
-          "weight": 1365
+          "hex": "#222425",
+          "weight": 1290
         },
         {
           "hex": "#2c343b",
-          "weight": 1377
+          "weight": 1227
         },
         {
-          "hex": "#394148",
-          "weight": 612
+          "hex": "#3a4249",
+          "weight": 513
         },
         {
-          "hex": "#6f6964",
-          "weight": 84
+          "hex": "#65696f",
+          "weight": 74
         }
       ],
       "settings": {
@@ -485,24 +485,24 @@
       "small_width": 1200,
       "palette": [
         {
-          "hex": "#252d0c",
-          "weight": 516
+          "hex": "#242c0c",
+          "weight": 583
         },
         {
-          "hex": "#4c532b",
-          "weight": 675
+          "hex": "#4c5230",
+          "weight": 710
         },
         {
-          "hex": "#5c5963",
-          "weight": 1220
+          "hex": "#5d5a66",
+          "weight": 1190
         },
         {
-          "hex": "#78707d",
-          "weight": 1346
+          "hex": "#7c737f",
+          "weight": 1287
         },
         {
-          "hex": "#928d61",
-          "weight": 339
+          "hex": "#999562",
+          "weight": 326
         }
       ],
       "settings": {
@@ -519,24 +519,24 @@
       "small_width": 1200,
       "palette": [
         {
-          "hex": "#123952",
-          "weight": 632
+          "hex": "#163c52",
+          "weight": 774
         },
         {
-          "hex": "#3f5259",
-          "weight": 710
+          "hex": "#4a5557",
+          "weight": 723
         },
         {
-          "hex": "#716966",
-          "weight": 881
+          "hex": "#776d6c",
+          "weight": 858
         },
         {
-          "hex": "#907a61",
-          "weight": 1146
+          "hex": "#937b5d",
+          "weight": 998
         },
         {
-          "hex": "#aa8f66",
-          "weight": 727
+          "hex": "#ac916a",
+          "weight": 743
         }
       ],
       "settings": {
@@ -553,24 +553,24 @@
       "small_width": 1200,
       "palette": [
         {
-          "hex": "#1e190f",
-          "weight": 428
+          "hex": "#1d1b11",
+          "weight": 550
         },
         {
-          "hex": "#2f3439",
-          "weight": 962
+          "hex": "#2c3238",
+          "weight": 889
         },
         {
-          "hex": "#47454b",
-          "weight": 1096
+          "hex": "#45444c",
+          "weight": 998
         },
         {
-          "hex": "#63595c",
-          "weight": 877
+          "hex": "#665b5e",
+          "weight": 947
         },
         {
-          "hex": "#83716f",
-          "weight": 733
+          "hex": "#877571",
+          "weight": 712
         }
       ],
       "settings": {

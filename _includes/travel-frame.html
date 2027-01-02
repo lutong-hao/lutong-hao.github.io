@@ -25,9 +25,10 @@
   </a>
   {% if work %}
     {% include travel-palette.html colors=photo.palette label=work.title %}
-    <figcaption>
+    <figcaption class="travel-artwork">
       <cite><a href="{{ work.url | escape }}">{{ work.title | escape }}</a>{% if work.detail %} (detail){% endif %}</cite>
       <span>{{ work.artist | escape }}</span>
+      {% if work.location %}<span>{{ work.location | escape }}</span>{% endif %}
     </figcaption>
   {% else %}
     {% assign film = page.film_simulations[photo.id] | default: photo.settings.film | default: page.film_simulation %}

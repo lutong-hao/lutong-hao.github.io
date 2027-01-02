@@ -18,6 +18,8 @@
 
 已有相册可参考 [Prague](../_travels/prague.md) 的全竖图和 [Budapest](../_travels/budapest.md) 的横竖混排。
 
+[Venice](../_travels/venice.md) 用文件名前的两位序号安排顺序。相册的 `gallery_row_height` 可选，按相册宽度的百分比估算每行能放几张。Venice 的七张照片设为 `40%`，宽屏按 2、3、2 张排列，手机上仍按顺序单列显示。这个设置不裁切照片。
+
 ## 1. 新建地点
 
 在网站仓库根目录打开终端。每个地点有一个固定的英文短名，例如 `lake-como`，用于文件名和网址。网页上显示的标题可以用中文或英文。
@@ -64,6 +66,18 @@ python3 scripts/travel.py barcelona/sagrada-familia "$photos/sagrada-familia" --
 
 目前支持一层子相册，专题短名 `small` 留给缩略图目录。后续可只更新其中一组。发布时，专题的描述、数据和网页图片分别在 `_travels/barcelona/sagrada-familia.md`、`_data/travel_series/barcelona/sagrada-familia.json` 和 `images/travels/barcelona/sagrada-familia/`。
 
+[Florence](../_travels/florence.md) 在正文中用 `## Sunset over Florence` 给九张日落照片加副标题。两个专题入口都排在日落之后。[Art Gallery](../_data/travel_art/florence/art-gallery.json) 沿用巴黎的场馆导航，作品条目的 `location` 会在照片下方和大图中显示。[The Medici](../_travels/florence/the-medici.md) 把家族介绍写在子页正文里。
+
+### 在城市相册末尾加小节
+
+[Milan](../_travels/milan.md) 的四张风景照和两张壁画共用同一个页面。六张网页图片在同一目录。[取景和分组配置](../_data/travel_edits/milan.json) 的 `sections` 用小标题对应一组按展示顺序排列的照片 ID。小节照片有自己的色条和拍摄参数，可以连续放大浏览。城市色条和背景色只取自小节以外的照片。只调整分组时，运行 `python3 scripts/travel.py milan` 即可。
+
+同一作品的全景和局部可共用一条图注。在相册 Markdown 的 `section_credits` 下用小标题（如 `Art Gallery`）登记 `title`、`artist`、`location` 和可选的馆方链接 `url`。图注只在整组照片下方出现一次。
+
+同一小节展示多件作品时，在 `artworks` 下按照片 ID 填写 `title`、`artist`、`location`、馆方链接 `url` 和图片描述 `alt`，局部照片可加 `detail: true`。图注会显示在单张照片下方和大图中。用 `section_notes` 按小节标题填写简短介绍。
+
+`crops` 按照片 ID 指定网页副本的取景范围，四个百分数依次为左边距、上边距、宽度和高度。封面、列表、放大图和取色都会使用裁后的画面。未指定的照片保留原构图。更改取景后，用对应的原片加 `--replace` 重新导入。Milan 使用 `DSCF3819.jpeg` 这样的短文件名，原片带有拍摄时间前缀时，可以在临时目录用短文件名创建符号链接再导入。
+
 ### 按博物馆整理作品
 
 巴黎的五张城市照和馆内作品分开导入。原片目录名可以有空格，网址用连字符。
@@ -77,6 +91,7 @@ python3 scripts/travel.py paris/art-gallery "$photos/art gallery" --title "Art G
 [作品清单](../_data/travel_art/paris/art-gallery.json) 决定博物馆、作品顺序和图注。每个作品的 `id` 对应脚本输出的照片 ID，`title` 和 `artist` 写作品名和作者，`url` 链到馆方记录，`alt` 描述画面。只拍到作品局部时加 `"detail": true`。新照片要加入相应馆的 `works` 才会显示。城市和专题的封面仍由网站主人挑选。
 
 - `view` 控制列表里的裁切，`sample` 控制色条的取样区域。绘画尽量只选内框里的画面取色。两者都按原照片的百分比写成 `[左边距, 上边距, 宽度, 高度]`，例如 `[10, 5, 80, 90]`。
+- 圆形画作、雕塑和带天窗的壁画可以用多边形取色，参考 [Florence 的作品清单](../_data/travel_art/florence/art-gallery.json)。在 `sample` 对象中，`include` 列出保留的区域，省略时取整张照片。`exclude` 再扣除天窗、反光等区域。每个区域由至少三个 `[横向百分比, 纵向百分比]` 顶点组成，原点在照片左上角。取样只影响色条和颜色占比。修改后运行 `python3 scripts/travel.py florence/art-gallery`。
 - 画框倾斜时，可用 `"rotation": -1.1` 让列表和大图逆时针旋转 1.1°。大图会略微放大以去除旋转产生的空角，原片不变。
 - `brightness` 调整作品在列表和大图里的亮度，默认为 1。例如 `1.18` 表示提亮 18%。修改 `brightness`、`sample` 或添加清单条目后，运行 `python3 scripts/travel.py paris/art-gallery` 同步色条。作品专题使用白底，展开色条时隐藏拍摄参数。
 - 奥赛小钟对应博物馆条目中的 `surprise`，合照放在 `images/travels/paris/art-gallery/extra/` 下，单独显示，不计入作品顺序。重算专题时会自动提取合照的色条。发布后，彩蛋照片也可以通过图片链接直接访问。

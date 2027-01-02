@@ -10,7 +10,7 @@ from datetime import date
 from io import BytesIO
 from pathlib import Path
 
-from PIL import Image, ImageCms, ImageOps
+from PIL import Image, ImageCms, ImageDraw, ImageOps
 from PIL.ExifTags import Base, IFD
 
 
@@ -185,11 +185,27 @@ def paper_color(colors):
     return "#" + bytes(round(v * 255) for v in paper).hex()
 
 
-def import_photo(source, target):
+def region_box(image, region):
+    """Convert a percentage rectangle into pixel coordinates."""
+    x, y, w, h = region
+    if min(x, y) < 0 or min(w, h) <= 0 or x + w > 100 or y + h > 100:
+        raise ValueError(f"Invalid image area: {region}")
+    return (image.width * x / 100, image.height * y / 100,
+            image.width * (x + w) / 100, image.height * (y + h) / 100)
+
+
+def import_photo(source, target, crop=None):
     with Image.open(source) as original:
         settings = camera_settings(original)
-        original.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
-        image = ImageOps.exif_transpose(original).convert("RGBA")
+        if crop:
+            # Use the original resolution for tight crops, including the lightbox.
+            image = ImageOps.exif_transpose(original)
+            image = image.crop(region_box(image, crop))
+            image.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
+        else:
+            original.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
+            image = ImageOps.exif_transpose(original)
+        image = image.convert("RGBA")
         # Convert wide-gamut RGB photos to sRGB before dropping their metadata.
         profile = original.info.get("icc_profile")
         if profile and original.mode in ("RGB", "RGBA"):
@@ -205,26 +221,63 @@ def import_photo(source, target):
         return settings
 
 
+def masked_sample(image, region):
+    """Select colours inside artwork outlines, omitting holes such as windows."""
+    if not region or region.keys() - {"include", "exclude"}:
+        raise ValueError("Use include or exclude polygons for an artwork sample.")
+    # A finer grid keeps narrow parts of a sculpture separate from the wall.
+    size = 256
+    mask = Image.new("1", (size, size), int("include" not in region))
+    draw = ImageDraw.Draw(mask)
+    for key, fill in (("include", 1), ("exclude", 0)):
+        for polygon in region.get(key, []):
+            if len(polygon) < 3 or any(not (0 <= x <= 100 and 0 <= y <= 100)
+                                       for x, y in polygon):
+                raise ValueError(f"Invalid sample polygon: {polygon}")
+            draw.polygon([(x * size / 100, y * size / 100) for x, y in polygon], fill)
+
+    grid = image.convert("RGB").resize(mask.size, Image.Resampling.BOX)
+    pixels, selected = grid.load(), mask.load()
+    colours = [pixels[x, y] for y in range(size) for x in range(size) if selected[x, y]]
+    if not colours:
+        raise ValueError("Artwork sample contains no pixels.")
+    # Space the 4096 votes evenly across the selected area, including disjoint parts.
+    sample = Image.new("RGB", (64, 64))
+    count = sample.width * sample.height
+    sample.putdata([colours[int((i + 0.5) * len(colours) / count)] for i in range(count)])
+    return sample
+
+
 def color_sample(image, region=None):
     """Sample the work inside its frame, independently of the display crop."""
-    box = None
-    if region:
-        x, y, w, h = region
-        if min(x, y) < 0 or min(w, h) <= 0 or x + w > 100 or y + h > 100:
-            raise ValueError(f"Invalid colour sampling area: {region}")
-        box = (image.width * x / 100, image.height * y / 100,
-               image.width * (x + w) / 100, image.height * (y + h) / 100)
+    if isinstance(region, dict):
+        return masked_sample(image, region)
+    box = region_box(image, region) if region else None
     return image.convert("RGB").resize((64, 64), box=box)
 
 
-def album_data(folder, works=None):
-    # Use the same number of samples per frame regardless of resolution or orientation.
-    files = sorted(folder.glob("*.webp"))
+def album_data(folder, works=None, sections=None):
+    if sections and works is not None:
+        raise ValueError("Inline sections require a regular travel album.")
+    paths = {path.stem: path for path in sorted(folder.glob("*.webp"))}
+    # Pull out inline sections before sizing the city mosaic. Their photos still
+    # get individual swatches and camera settings, in the specified order.
+    groups = []
+    for title, ids in (sections or {}).items():
+        group = []
+        for key in ids:
+            if key not in paths:
+                raise ValueError(f"Missing or repeated photo '{key}' in {title}")
+            group.append(paths.pop(key))
+        if group:
+            groups.append((title, group))
+    files = list(paths.values())
     if not files:
-        raise ValueError(f"No photos found in {folder}")
+        raise ValueError(f"No main gallery photos found in {folder}")
+    # Give each main photo the same number of samples regardless of orientation.
     mosaic = Image.new("RGB", (64, 64 * len(files))) if works is None else None
-    photos = []
-    for i, path in enumerate(files):
+
+    def photo_data(path, index=None):
         work = (works or {}).get(path.stem, {})
         region = work.get("sample")
         if works is not None and path.stem not in works:
@@ -243,17 +296,31 @@ def album_data(folder, works=None):
             else:
                 small_width = None
                 sample = color_sample(image, region)
-        if mosaic is not None:
-            mosaic.paste(sample, (0, i * 64))
-        photos.append({
+        if mosaic is not None and index is not None:
+            mosaic.paste(sample, (0, index * 64))
+        return {
             "id": path.stem, "width": width, "height": height,
             "small_width": small_width,
             "palette": palette(sample, work.get("brightness", 1), with_accent=True),
-        })
+        }
+
+    photos = [photo_data(path, i) for i, path in enumerate(files)]
     if mosaic is None:
         return {"photos": photos}
     colors = palette(mosaic)
-    return {"paper": paper_color(colors), "palette": colors, "photos": photos}
+    album = {"paper": paper_color(colors), "palette": colors, "photos": photos}
+    if groups:
+        album["sections"] = [
+            {"title": title, "photos": [photo_data(path) for path in group]}
+            for title, group in groups
+        ]
+    return album
+
+
+def album_photos(album):
+    yield from album["photos"]
+    for section in album.get("sections", []):
+        yield from section["photos"]
 
 
 def surprise_data(path):
@@ -323,12 +390,14 @@ def main():
                     parser.error("Use extra/<photo-id>.webp for a city surprise.")
                 if (folder / extra.name).exists():
                     parser.error(f"{extra.name} is already in the main gallery. Move it to extra/ first.")
+        edit_file = ROOT / "_data" / "travel_edits" / f"{slug}.json"
+        edits = json.loads(edit_file.read_text(encoding="utf-8")) if edit_file.is_file() else {}
         # Published WebPs contain no EXIF. Reuse the saved values for unchanged
         # photos when adding files or recalculating the palette.
         settings = {}
         if data.exists():
             previous = json.loads(data.read_text(encoding="utf-8"))
-            settings = {p["id"]: p.get("settings") for p in previous["photos"]}
+            settings = {p["id"]: p.get("settings") for p in album_photos(previous)}
         for key, source in sources.items():
             target = extra if extra and key == extra.stem else folder / f"{key}.webp"
             if target.exists() and not args.replace:
@@ -337,13 +406,13 @@ def main():
             if source.resolve() == target.resolve():
                 parser.error("Use the original photo outside the output folder.")
             target.parent.mkdir(parents=True, exist_ok=True)
-            settings[key] = import_photo(source, target)
+            settings[key] = import_photo(source, target, edits.get("crops", {}).get(key))
         catalogue = ROOT / "_data" / "travel_art" / f"{slug}.json"
         works = None
         if parent and catalogue.is_file():
             museums = json.loads(catalogue.read_text(encoding="utf-8"))
             works = {work["id"]: work for museum in museums for work in museum["works"]}
-        album = album_data(folder, works)
+        album = album_data(folder, works, edits.get("sections"))
         if extra:
             album["surprises"] = {slug: surprise_data(extra)}
         if works is not None:
@@ -351,7 +420,7 @@ def main():
                 if museum.get("surprise"):
                     path = folder / museum["surprise"]["image"]
                     album.setdefault("surprises", {})[museum["id"]] = surprise_data(path)
-        for photo in album["photos"]:
+        for photo in album_photos(album):
             if settings.get(photo["id"]):
                 photo["settings"] = settings[photo["id"]]
     except (OSError, ValueError, ImageCms.PyCMSError) as error:
@@ -366,8 +435,9 @@ def main():
             f"---\nlayout: travel\ntitle: {json.dumps(title, ensure_ascii=False)}\n"
             f"date: {args.date}\n{relation}---\n", encoding="utf-8"
         )
-    print(f"{len(album['photos'])} photos → /travels/{slug}/")
-    print("Photo IDs:", ", ".join(p["id"] for p in album["photos"]))
+    photo_ids = [p["id"] for p in album_photos(album)]
+    print(f"{len(photo_ids)} photos → /travels/{slug}/")
+    print("Photo IDs:", ", ".join(photo_ids))
     print(f"Edit title, date, captions and notes in {page.relative_to(ROOT)}")
 
 

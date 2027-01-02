@@ -11,7 +11,24 @@
         "url": "https://collections.louvre.fr/en/ark:/53355/cl010252531",
         "alt": "The winged marble figure of Nike on the prow of a ship, seen from below",
         "view": [17, 24, 81, 68],
-        "sample": [47, 38, 32, 37]
+        "sample": {
+          "include": [
+            [
+              [49.6, 45.1], [51, 44.3], [51.4, 42.8], [55.5, 41.8], [58.8, 42.3],
+              [60.9, 43.1], [59.8, 49.3], [61.8, 51.5], [63.9, 54.6], [64.1, 56.9],
+              [68.1, 59], [69, 61.5], [67.4, 63.6], [65.3, 64.2], [66.9, 67.4],
+              [68, 73.8], [52, 72.3], [50.8, 67.6], [50.3, 65.4], [51.1, 62.4],
+              [50.4, 58.8], [50.8, 55.2], [51.8, 52.1], [50.5, 47]
+            ],
+            [
+              [59.1, 42.9], [64.9, 41.9], [68.8, 40.6], [71.5, 39.2], [75.1, 38.6],
+              [77.6, 38.5], [76.3, 39.2], [79, 39.8], [81.1, 41.3], [82.4, 43.8],
+              [82.8, 45.4], [77.3, 46.3], [73.5, 45.4], [70.3, 44.5], [70.3, 47.8],
+              [69.5, 47.7], [67.8, 45.8], [67, 47.4], [65.5, 46.8], [64.4, 48.8],
+              [63.3, 49.7], [61.9, 48.2], [59.5, 47.8]
+            ]
+          ]
+        }
       },
       {
         "id": "dscf2864",
@@ -20,7 +37,14 @@
         "url": "https://collections.louvre.fr/en/ark:/53355/cl010062370",
         "alt": "A seated woman with folded hands in front of a winding river and distant hills",
         "view": [12, 22, 76, 65],
-        "sample": [30, 35, 40, 39]
+        "sample": {
+          "include": [
+            [
+              [30.4, 35.3], [69, 35.3], [69.3, 74.2], [30.5, 74.2], [30.5, 60.3],
+              [33.3, 59.3], [33, 56], [30.5, 54.2]
+            ]
+          ]
+        }
       },
       {
         "id": "dscf2886",
@@ -29,7 +53,53 @@
         "url": "https://collections.louvre.fr/en/ark:/53355/cl010278930",
         "alt": "Diana reaches for an arrow as a stag bounds beside her",
         "view": [9, 1, 91, 98],
-        "sample": [31, 9, 44, 73]
+        "sample": {
+          "include": [
+            [
+              [46.4, 11.1], [48.1, 8.3], [53, 8.1], [56.5, 9.3], [58.4, 12.2],
+              [55.4, 16.2], [55.3, 19.3], [56.4, 20.4], [61.9, 22.2], [60.6, 29.4],
+              [59.3, 33.4], [60.5, 35.2], [59.5, 37.3], [61.4, 40.4], [63, 45.4],
+              [60.3, 46.8], [60.9, 51.5], [63.4, 55.2], [65.1, 57.6], [61.4, 59.2],
+              [57.5, 59.5], [48.8, 56.9], [46.8, 59.3], [38.5, 57.7], [40.3, 54.5],
+              [38.1, 50.7], [39.5, 45.8], [37.5, 44.3], [40.4, 39.3], [41.5, 35.9],
+              [39.3, 33.1], [42.1, 31.7], [41.1, 28.7], [40.6, 25.1], [40.4, 21.8],
+              [48.5, 20.4], [50.1, 17.6], [47.5, 17], [47.4, 15.1], [46, 14.3]
+            ],
+            [
+              [42.1, 25.8], [30.4, 25.8], [23.9, 25.4], [21.4, 24.3], [22.6, 21.5],
+              [26.1, 18.7], [29.3, 15.8], [34.1, 13.5], [36.3, 13.2], [38, 14.3],
+              [34.6, 14], [31, 15.7], [27.8, 19.3], [25.5, 23.8], [31.4, 22.7],
+              [37.3, 22.1], [40.5, 21.2], [43.5, 21.3]
+            ],
+            [[38.8, 15.8], [41, 15], [45.6, 19.8], [43.8, 20.3]],
+            [
+              [63.1, 23.5], [65.8, 25.2], [67.9, 30.2], [70.6, 34.3], [73.8, 37.6],
+              [78.1, 42.1], [82.5, 42], [80.6, 43.2], [76.6, 43.2], [72.4, 40],
+              [71.5, 38.5], [69.5, 39.2], [66.5, 34.8], [62.3, 28.5]
+            ],
+            [
+              [40.6, 58.2], [44.9, 58.9], [45.6, 65], [45.1, 68.1], [46.1, 74.3],
+              [38.8, 78.9], [43.1, 73.8], [43.5, 71.5], [40.8, 65.5]
+            ],
+            [
+              [48.9, 57.7], [54.3, 59], [55.9, 65.3], [55, 73], [53.9, 80.9],
+              [55.5, 84.5], [51.8, 85.5], [51.5, 79.8], [50, 70.4], [50.1, 64.4]
+            ],
+            [
+              [61.4, 60.7], [68.9, 57.8], [74.5, 55.8], [76.6, 52.8], [77.4, 48.3],
+              [78.6, 46.6], [82.1, 46.3], [85.3, 52.4], [84.4, 53.8], [81.5, 52.6],
+              [80.5, 59.3], [81.4, 62.7], [77.8, 65.6], [68.3, 68.4], [62.3, 66.6]
+            ],
+            [
+              [76.3, 60.2], [80.9, 60.2], [85.6, 65.4], [86.6, 68.5], [85.3, 68.3],
+              [84.1, 65.6], [79.8, 62.2]
+            ],
+            [
+              [82.9, 60.3], [85.1, 59.6], [90.3, 63.8], [92.4, 66.8], [91.3, 66.6],
+              [89.3, 63.9], [84.6, 60.7], [84.1, 61.4]
+            ]
+          ]
+        }
       },
       {
         "id": "dscf2891",
@@ -38,7 +108,18 @@
         "url": "https://collections.louvre.fr/en/ark:/53355/cl010174436",
         "alt": "A dark stone stele with a carved scene above lines of cuneiform",
         "view": [31, 6, 69, 94],
-        "sample": [54, 16, 22, 75]
+        "sample": {
+          "include": [
+            [
+              [55.5, 20.4], [56.6, 17.8], [60.9, 14.7], [64.1, 13.4], [67.6, 13.6],
+              [70.4, 15.2], [72.3, 17.3], [75.6, 27], [78, 37.3], [80.1, 52.9],
+              [81.1, 67.5], [82, 79.3], [82.8, 81.8], [82.3, 85.8], [82.6, 90],
+              [71.4, 93], [62.4, 92], [56.9, 90.7], [53, 88], [51.6, 85.2],
+              [52.4, 82.3], [54, 78], [54.8, 62.8], [55.6, 49.9], [54.9, 36.6],
+              [55.6, 34], [55, 24.3]
+            ]
+          ]
+        }
       }
     ]
   },
@@ -55,7 +136,14 @@
         "url": "https://www.musee-orangerie.fr/fr/oeuvres/matin-196303",
         "alt": "Willow leaves bending over clusters of water lilies on violet water",
         "view": [0, 7, 100, 82],
-        "sample": [0, 17, 100, 63]
+        "sample": {
+          "include": [
+            [
+              [0, 17.3], [29.5, 17.5], [63.8, 16.5], [100, 14.6], [100, 80],
+              [60.8, 79], [32.6, 79], [0, 80.1]
+            ]
+          ]
+        }
       },
       {
         "id": "dscf2950",
@@ -65,7 +153,14 @@
         "url": "https://www.musee-orangerie.fr/fr/oeuvres/les-nuages-196302",
         "alt": "Pink and amber clouds reflected between dark blue water and scattered lily pads",
         "view": [0, 8, 100, 90],
-        "sample": [0, 18, 100, 70]
+        "sample": {
+          "include": [
+            [
+              [0, 17.9], [40.5, 18.4], [75.7, 18], [100, 17.1], [100, 87.4],
+              [60.2, 87], [32.5, 87.6], [0, 88.8]
+            ]
+          ]
+        }
       },
       {
         "id": "dscf2955",
@@ -75,7 +170,14 @@
         "url": "https://www.musee-orangerie.fr/fr/oeuvres/le-matin-clair-aux-saules-196308",
         "alt": "A willow trunk and trailing branches silhouetted against a mauve pond",
         "view": [0, 24, 100, 72],
-        "sample": [0, 33, 100, 54]
+        "sample": {
+          "include": [
+            [
+              [0, 33.5], [44.7, 33.4], [79, 32.8], [100, 32.1], [100, 87.1],
+              [74.8, 86.8], [42.9, 87.4], [0, 89.1]
+            ]
+          ]
+        }
       }
     ]
   },
@@ -96,7 +198,7 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/portrait-de-lartiste-747",
         "alt": "Van Gogh in a blue jacket against swirls of pale blue and green",
         "view": [4, 16, 94, 72],
-        "sample": [24, 31, 53, 43]
+        "sample": [25.5, 33, 51, 40.5]
       },
       {
         "id": "dscf2771",
@@ -105,7 +207,11 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/la-nuit-etoilee-78696",
         "alt": "Golden lights reflected in the Rhône beneath a starry sky",
         "view": [11, 2, 77, 97],
-        "sample": [23, 21, 52, 60]
+        "sample": {
+          "include": [
+            [[23.8, 21.8], [74.9, 22.1], [74.3, 80.6], [23.9, 79.8]]
+          ]
+        }
       },
       {
         "id": "dscf2784",
@@ -114,7 +220,7 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/le-bassin-aux-nympheas-harmonie-verte-1175",
         "alt": "The arched Japanese footbridge over the lily pond at Giverny",
         "view": [22.5, 3, 60.5, 89],
-        "sample": [31, 17, 43, 61]
+        "sample": [31.8, 18.8, 42.2, 58.7]
       },
       {
         "id": "dscf2810",
@@ -123,7 +229,7 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/nympheas-bleus-1172",
         "alt": "Pale water lilies floating among vertical reflections of green branches",
         "view": [19, 5, 63, 95],
-        "sample": [26, 16, 49, 73]
+        "sample": [27, 17, 46.5, 70]
       },
       {
         "id": "dscf2789",
@@ -133,7 +239,7 @@
         "alt": "The pale sunlit façade of Rouen Cathedral against a blue sky",
         "view": [6, 8, 91, 82],
         "rotation": -1.1,
-        "sample": [21, 19, 61, 60]
+        "sample": [23, 20, 57.5, 57.5]
       },
       {
         "id": "dscf2791",
@@ -142,7 +248,7 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/la-cathedrale-de-rouen-le-portail-et-la-tour-saint-romain-effet-du-matin-1289",
         "alt": "The west front of Rouen Cathedral in hazy blue morning light",
         "view": [4, 7, 93, 87],
-        "sample": [18, 18, 65, 64]
+        "sample": [19, 20, 63.5, 62]
       },
       {
         "id": "dscf2795",
@@ -151,7 +257,7 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/essai-de-figure-en-plein-air-femme-lombrelle-tournee-vers-la-droite-1183",
         "alt": "A woman turned to the right beneath a parasol, her blue scarf blowing in the wind",
         "view": [8, 10.5, 81, 77],
-        "sample": [22, 24, 52, 51]
+        "sample": [23, 24.5, 50.5, 50]
       },
       {
         "id": "dscf2794",
@@ -160,7 +266,7 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/essai-de-figure-en-plein-air-femme-lombrelle-tournee-vers-la-gauche-1182",
         "alt": "A woman facing left beneath a parasol with a green lining on a grassy slope",
         "view": [0, 3, 95, 88],
-        "sample": [18, 18, 59, 58]
+        "sample": [18.8, 18.8, 57, 56.5]
       },
       {
         "id": "dscf2803",
@@ -169,7 +275,7 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/etude-1094",
         "alt": "Dappled sunlight falling on a seated woman against green foliage",
         "view": [1, 17, 81, 68],
-        "sample": [16, 29, 51, 43]
+        "sample": [17.5, 30, 48.5, 41]
       },
       {
         "id": "dscf2818",
@@ -178,7 +284,7 @@
         "url": "https://www.musee-orsay.fr/fr/oeuvres/la-femme-lombrelle-8033",
         "alt": "A woman in a pink dress holding her hat on a windy beach",
         "view": [6.5, 12, 86.5, 76.5],
-        "sample": [15, 21, 69, 59]
+        "sample": [16.5, 22, 66, 56.5]
       }
     ]
   }

@@ -1,0 +1,165 @@
+[
+  {
+    "id": "uffizi",
+    "name": "Uffizi Gallery",
+    "short": "Uffizi",
+    "works": [
+      {
+        "id": "01-dscf3468",
+        "sample": [17, 16.8, 67.5, 65],
+        "title": "Primavera (Spring)",
+        "artist": "Sandro Botticelli",
+        "location": "Uffizi Gallery, Florence",
+        "url": "https://www.uffizi.it/en/artworks/botticelli-spring",
+        "alt": "Venus beneath an arch of foliage, with the Three Graces dancing to her left"
+      },
+      {
+        "id": "02-dscf3472",
+        "sample": [14, 18, 71, 64.5],
+        "title": "The Birth of Venus",
+        "artist": "Sandro Botticelli",
+        "location": "Uffizi Gallery, Florence",
+        "url": "https://www.uffizi.it/en/artworks/birth-of-venus",
+        "alt": "Venus standing on a shell as the winds carry her towards the shore"
+      },
+      {
+        "id": "03-dscf3505",
+        "sample": [26, 24, 49.5, 53],
+        "title": "Venus of Urbino",
+        "artist": "Titian",
+        "location": "Uffizi Gallery, Florence",
+        "url": "https://www.uffizi.it/en/artworks/venus-urbino-titian",
+        "alt": "A reclining Venus with a small dog asleep at her feet"
+      },
+      {
+        "id": "04-dscf3509",
+        "sample": {
+          "include": [
+            [
+              [26.9, 48.8], [27.5, 39.9], [29.7, 31.8], [33.3, 25], [37.3, 20.3],
+              [39.8, 18.4], [41.9, 24.3], [46.2, 25.6], [49, 20.9], [50.8, 16],
+              [55.8, 18], [60.9, 21.6], [65.1, 27.3], [68.7, 35.5], [70.4, 43.9],
+              [70.8, 51.3], [69.7, 60.1], [66.8, 68.3], [62.2, 74], [57.2, 75.9],
+              [50.4, 79], [48.5, 79], [45.3, 76], [39.6, 74.1], [35.4, 72.9],
+              [30.8, 66.9], [28, 58.9]
+            ]
+          ]
+        },
+        "title": "Medusa",
+        "artist": "Caravaggio",
+        "location": "Uffizi Gallery, Florence",
+        "url": "https://www.uffizi.it/en/video/uffizi-for-everyone-international-signs-video-caravaggio-medusa-1595",
+        "alt": "Medusa’s head surrounded by writhing snakes on a round shield"
+      }
+    ]
+  },
+  {
+    "id": "san-marco",
+    "name": "Museo di San Marco",
+    "short": "San Marco",
+    "works": [
+      {
+        "id": "05-img_e4485",
+        "sample": [10.5, 12, 81, 75],
+        "title": "The Annunciation",
+        "artist": "Fra Angelico",
+        "location": "Museo di San Marco, Florence",
+        "url": "https://museitoscana.cultura.gov.it/news/firenze-museo-di-san-marco-le-annunciazioni-del-beato-angelico-a-san-marco/",
+        "alt": "Gabriel and Mary facing each other across a column in an open loggia"
+      }
+    ]
+  },
+  {
+    "id": "accademia",
+    "name": "Galleria dell’Accademia",
+    "short": "Accademia",
+    "works": [
+      {
+        "id": "06-img_4383",
+        "sample": {
+          "include": [
+            [
+              [34.4, 38.3], [35.8, 36.3], [39.1, 35.1], [42.1, 35.3], [43.2, 36.9],
+              [41.9, 38.2], [41, 41.3], [40.2, 42.4], [41.3, 45.7], [45.3, 47.3],
+              [46.6, 49.8], [45.3, 55.4], [45.9, 62.3], [39.4, 66], [32.3, 64],
+              [33.4, 59.1], [34.4, 56.3], [31.3, 50.9], [29.3, 48.4], [34.4, 46.3],
+              [36.9, 45], [36.1, 40.8]
+            ],
+            [
+              [29.6, 48], [28.2, 50.7], [27.7, 54.9], [26.4, 58.8], [26.2, 65.2],
+              [27.3, 67.7], [29.4, 70.1], [30.9, 70.1], [29.8, 66.6], [27.4, 65.1],
+              [29, 59.5], [30.4, 52.5], [32, 49.1]
+            ],
+            [
+              [43.3, 44.3], [44.3, 42.3], [47.1, 43.8], [48.3, 46.3], [52.7, 50],
+              [54.2, 52.2], [53.8, 53.3], [51.9, 53.1], [49.7, 51.8], [46.6, 47.2],
+              [44.9, 46.1]
+            ],
+            [
+              [33.2, 60.1], [31.7, 64.2], [33, 70.6], [34.9, 75], [34.6, 80.7],
+              [38, 89.4], [38.2, 91.8], [36.3, 94], [39.9, 94.3], [40.6, 91.6],
+              [38.4, 77], [37.9, 68.1], [37, 63.7]
+            ],
+            [
+              [40.7, 64.5], [45.1, 61.5], [46.4, 65.9], [47.4, 70.8], [48.1, 75],
+              [51.3, 79.8], [53.6, 87.9], [55, 90.8], [58.3, 93.8], [57.9, 95],
+              [55.4, 94.5], [52.8, 92.3], [51.9, 88.5], [48, 82.3], [46.7, 78.3],
+              [43.7, 74.8], [40.3, 68.6]
+            ]
+          ]
+        },
+        "title": "David",
+        "artist": "Michelangelo",
+        "location": "Galleria dell’Accademia, Florence",
+        "url": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
+        "alt": "Michelangelo’s marble David beneath the curved ceiling of the Tribuna"
+      }
+    ]
+  },
+  {
+    "id": "duomo",
+    "name": "Cathedral of Santa Maria del Fiore",
+    "short": "Duomo",
+    "works": [
+      {
+        "id": "07-dscf3712",
+        "sample": {
+          "exclude": [
+            [
+              [33.7, 29], [42.2, 14.3], [60, 14], [68.9, 27.8], [67.8, 48.1],
+              [57.3, 59], [45.3, 58.8], [35.6, 47.3]
+            ],
+            [
+              [89.3, 100], [92.1, 84.5], [100, 81.8], [100, 100]
+            ]
+          ]
+        },
+        "title": "The Last Judgment",
+        "artist": "Giorgio Vasari and Federico Zuccari",
+        "location": "Cathedral of Santa Maria del Fiore, Florence",
+        "url": "https://duomo.firenze.it/en/discover/dome",
+        "alt": "The painted vault of Florence Cathedral converging on the octagonal lantern"
+      },
+      {
+        "id": "08-dscf3741",
+        "sample": {
+          "exclude": [
+            [
+              [12.9, 15.8], [32.3, 1.1], [68.1, 1.2], [88.5, 14.9], [81.8, 31.2],
+              [62.3, 40], [39, 39.9], [18, 32.3]
+            ],
+            [
+              [0, 95.4], [100, 95.4], [100, 100], [0, 100]
+            ]
+          ]
+        },
+        "title": "The Last Judgment",
+        "detail": true,
+        "artist": "Giorgio Vasari and Federico Zuccari",
+        "location": "Cathedral of Santa Maria del Fiore, Florence",
+        "url": "https://duomo.firenze.it/en/discover/dome",
+        "alt": "A closer view of the tiers of figures below the lantern of the cathedral dome"
+      }
+    ]
+  }
+]

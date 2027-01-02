@@ -1,0 +1,201 @@
+{
+  "paper": "#f7f3f0",
+  "palette": [
+    {
+      "hex": "#433d37",
+      "weight": 3627
+    },
+    {
+      "hex": "#77624e",
+      "weight": 5090
+    },
+    {
+      "hex": "#928375",
+      "weight": 4999
+    },
+    {
+      "hex": "#b2a797",
+      "weight": 4118
+    },
+    {
+      "hex": "#cdcdc4",
+      "weight": 2646
+    }
+  ],
+  "photos": [
+    {
+      "id": "01-img_4390",
+      "width": 1800,
+      "height": 2400,
+      "small_width": 900,
+      "palette": [
+        {
+          "hex": "#464846",
+          "weight": 1075
+        },
+        {
+          "hex": "#855b39",
+          "weight": 794
+        },
+        {
+          "hex": "#7b746d",
+          "weight": 1119
+        },
+        {
+          "hex": "#b09b83",
+          "weight": 663
+        },
+        {
+          "hex": "#e7d8bc",
+          "weight": 445
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 31,
+        "aperture": 1.7799999713880652,
+        "shutter": "1/58",
+        "iso": 800
+      }
+    },
+    {
+      "id": "02-img_4489",
+      "width": 1800,
+      "height": 2400,
+      "small_width": 900,
+      "palette": [
+        {
+          "hex": "#35312b",
+          "weight": 717
+        },
+        {
+          "hex": "#665e55",
+          "weight": 1178
+        },
+        {
+          "hex": "#bd7957",
+          "weight": 261,
+          "accent": true
+        },
+        {
+          "hex": "#9a8d7d",
+          "weight": 1147
+        },
+        {
+          "hex": "#cbc2b2",
+          "weight": 793
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 48,
+        "aperture": 1.7799999713880652,
+        "shutter": "1/50",
+        "iso": 80
+      }
+    },
+    {
+      "id": "03-img_4494",
+      "width": 1800,
+      "height": 2400,
+      "small_width": 900,
+      "palette": [
+        {
+          "hex": "#564133",
+          "weight": 611
+        },
+        {
+          "hex": "#355f8f",
+          "weight": 36,
+          "accent": true
+        },
+        {
+          "hex": "#7d6d60",
+          "weight": 1076
+        },
+        {
+          "hex": "#95908a",
+          "weight": 1428
+        },
+        {
+          "hex": "#b4b4ae",
+          "weight": 945
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 24,
+        "aperture": 1.7799999713880652,
+        "shutter": "1/100",
+        "iso": 125
+      }
+    },
+    {
+      "id": "04-img_4492",
+      "width": 1800,
+      "height": 2400,
+      "small_width": 900,
+      "palette": [
+        {
+          "hex": "#4c443f",
+          "weight": 894
+        },
+        {
+          "hex": "#3d74b4",
+          "weight": 87,
+          "accent": true
+        },
+        {
+          "hex": "#846f56",
+          "weight": 1203
+        },
+        {
+          "hex": "#a69480",
+          "weight": 1095
+        },
+        {
+          "hex": "#bdc1bf",
+          "weight": 817
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 48,
+        "aperture": 1.7799999713880652,
+        "shutter": "1/100",
+        "iso": 125
+      }
+    },
+    {
+      "id": "05-img_4495",
+      "width": 1800,
+      "height": 2400,
+      "small_width": 900,
+      "palette": [
+        {
+          "hex": "#523f2d",
+          "weight": 823
+        },
+        {
+          "hex": "#26568d",
+          "weight": 31,
+          "accent": true
+        },
+        {
+          "hex": "#8d7657",
+          "weight": 1122
+        },
+        {
+          "hex": "#b3a590",
+          "weight": 1162
+        },
+        {
+          "hex": "#c7cac4",
+          "weight": 958
+        }
+      ],
+      "settings": {
+        "focal_length_35mm": 41,
+        "aperture": 1.7799999713880652,
+        "shutter": "1/100",
+        "iso": 200
+      }
+    }
+  ]
+}
